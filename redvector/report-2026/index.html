@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Agent Threat Report 2026 | RedVector Security</title>
+<meta name="description" content="RedVector Security's 2026 report on threats to autonomous AI agents: attack vectors, targeted sectors, attack chains and recommended controls.">
+<link rel="icon" type="image/svg+xml" href="/redvector/favicon.svg">
+<link rel="shortcut icon" href="/redvector/favicon.svg">
+<meta name="theme-color" content="#070709">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070709; --bg-2:#0B0B0E; --surface:#111115; --surface-2:#16161C; --border:#26262C; --border-2:#34343D;
+  --red:#BE123C; --red-hi:#E11D48; --red-soft:#FB7185; --red-glow:rgba(190,18,60,.35);
+  --white:#F9FAFB; --slate:#9CA3AF; --mute:#6B7280; --green:#22C55E; --blue:#3B82F6; --sky:#38BDF8;
+  --sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--slate);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{color:var(--white);margin:0;letter-spacing:-.02em;line-height:1.1}
+p{margin:0}
+button{font:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--red-hi)}
+.mono{font-family:var(--mono)}
+.section{position:relative;padding:120px 0;border-top:1px solid var(--border)}
+.section-head{max-width:760px;margin-bottom:56px}
+.section-head h2{font-size:clamp(32px,4.4vw,50px);margin-top:14px}
+.section-head p{margin-top:18px;font-size:17px}
+:focus-visible{outline:2px solid var(--red-hi);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* Illustrative data banner */
+.notice{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#FCD34D;border:1px dashed rgba(252,211,77,.5);background:rgba(252,211,77,.06);border-radius:8px;padding:10px 14px;display:inline-flex;gap:10px;align-items:center}
+.notice::before{content:"";width:7px;height:7px;border-radius:50%;background:#FCD34D;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.2}}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 24px;border-radius:9px;font-weight:600;font-size:15px;border:1px solid transparent;cursor:pointer;transition:background .2s,border-color .2s,transform .2s,box-shadow .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}
+.btn-red{background:var(--red);color:#fff}
+.btn-red:hover{background:#9F1239;box-shadow:0 0 30px -6px var(--red-glow)}
+.btn-ghost{border-color:var(--border-2);color:var(--white);background:rgba(17,17,21,.6)}
+.btn-ghost:hover{border-color:#4A4A55;background:var(--surface)}
+
+/* Nav */
+.nav{position:sticky;top:0;z-index:60;background:rgba(7,7,9,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--white);font-weight:700;letter-spacing:.02em;font-size:14px}
+.logo small{display:block;font-family:var(--mono);font-size:9px;font-weight:500;color:var(--mute);letter-spacing:.16em}
+.sec-nav{display:flex;gap:26px;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:none}
+.sec-nav a{font-family:var(--mono);font-size:12px;color:var(--slate);letter-spacing:.06em;white-space:nowrap;padding:6px 0;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+.sec-nav a:hover,.sec-nav a.on{color:var(--white);border-color:var(--red-hi)}
+.progress{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:linear-gradient(90deg,var(--red),var(--red-soft));transform-origin:left;transform:scaleX(0)}
+
+/* Hero */
+.hero{position:relative;min-height:calc(100vh - 64px);display:flex;align-items:center;padding:80px 0 60px;overflow:hidden}
+.hero-canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.9;pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 70% 40%,transparent 0%,var(--bg) 75%);pointer-events:none}
+.hero-inner{position:relative;z-index:2;max-width:820px}
+.hero h1{font-size:clamp(46px,8vw,96px);font-weight:900;margin:22px 0 0;letter-spacing:-.035em;line-height:.98}
+.hero h1 .glitch{background:linear-gradient(90deg,var(--red-soft),var(--red-hi) 40%,#9F1239);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{font-size:19px;max-width:620px;margin-top:26px;color:#B4B8C2}
+.hero-meta{display:flex;flex-wrap:wrap;gap:22px;margin-top:34px;font-family:var(--mono);font-size:12px;color:var(--mute)}
+.hero-meta b{color:var(--white);font-weight:500}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
+.scroll-cue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--mute);z-index:2}
+.scroll-cue::after{content:"";display:block;width:1px;height:38px;margin:10px auto 0;background:linear-gradient(var(--red-hi),transparent);animation:drip 1.8s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* Stats strip */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--bg-2)}
+.stat{padding:42px 28px;border-right:1px solid var(--border);position:relative;overflow:hidden}
+.stat:last-child{border-right:0}
+.stat::before{content:"";position:absolute;left:0;top:0;height:2px;width:100%;background:linear-gradient(90deg,var(--red),transparent);transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.stat.in::before{transform:scaleX(1)}
+.stat .num{font-family:var(--mono);font-size:clamp(34px,4.4vw,56px);font-weight:600;color:var(--white);letter-spacing:-.03em;line-height:1}
+.stat .num span{color:var(--red-hi)}
+.stat .lbl{margin-top:12px;font-size:14px;color:#B4B8C2}
+.stat .tag{margin-top:6px;font-family:var(--mono);font-size:10px;color:var(--mute);letter-spacing:.08em}
+
+/* Key findings */
+.findings{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.finding{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:34px;overflow:hidden;transition:border-color .3s,transform .3s}
+.finding:hover{border-color:#3C3C46;transform:translateY(-4px)}
+.finding .ico{width:58px;height:58px;border-radius:14px;background:var(--bg-2);border:1px solid var(--border-2);display:grid;place-items:center;margin-bottom:22px}
+.finding .ico svg{width:30px;height:30px}
+.finding .idx{position:absolute;top:26px;right:30px;font-family:var(--mono);font-size:12px;color:var(--mute)}
+.finding h3{font-size:24px;margin-bottom:12px}
+.finding p{font-size:15px}
+.finding .big{margin-top:22px;font-family:var(--mono);font-size:13px;color:var(--red-soft)}
+.finding::after{content:"";position:absolute;right:-60px;bottom:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(closest-side,var(--red-glow),transparent);opacity:.5;pointer-events:none}
+
+/* Chart panels */
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:34px;position:relative}
+.panel h3{font-size:22px;margin-bottom:6px}
+.panel .sub{font-size:14px;color:var(--mute)}
+.chart-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:20px}
+.tabs{display:inline-flex;background:var(--bg-2);border:1px solid var(--border);border-radius:10px;padding:4px;margin:22px 0 10px;gap:4px;flex-wrap:wrap}
+.tabs button{background:transparent;border:0;color:var(--slate);padding:8px 14px;border-radius:7px;font-family:var(--mono);font-size:12px;cursor:pointer;transition:background .2s,color .2s}
+.tabs button[aria-selected="true"]{background:var(--surface-2);color:var(--white);box-shadow:inset 0 0 0 1px var(--border-2)}
+.chart-box{position:relative;margin-top:16px}
+.chart-box svg{width:100%;height:auto;display:block;overflow:visible}
+.grid-line{stroke:#1E1E25;stroke-width:1}
+.axis{font-family:var(--mono);font-size:11px;fill:var(--mute)}
+.line-path{fill:none;stroke:var(--red-hi);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1200;stroke-dashoffset:1200;transition:stroke-dashoffset 2s cubic-bezier(.3,.6,.2,1)}
+.line-area{fill:url(#areaGrad);opacity:0;transition:opacity 1.2s .8s}
+.chart-box.in .line-path{stroke-dashoffset:0}
+.chart-box.in .line-area{opacity:1}
+.pt{fill:var(--bg);stroke:var(--red-hi);stroke-width:2;opacity:0;transition:opacity .4s}
+.chart-box.in .pt{opacity:1}
+.pt:hover{fill:var(--red-hi)}
+.tip{position:absolute;pointer-events:none;background:#0B0B0E;border:1px solid var(--border-2);border-radius:8px;padding:8px 12px;font-family:var(--mono);font-size:12px;color:var(--white);opacity:0;transform:translate(-50%,-120%);transition:opacity .15s;white-space:nowrap;z-index:5}
+.tip.show{opacity:1}
+
+.hbars{display:grid;gap:18px;margin-top:18px}
+.hbar .top{display:flex;justify-content:space-between;font-size:14px;color:#D1D5DB;margin-bottom:8px}
+.hbar .top b{font-family:var(--mono);font-weight:500;color:var(--white)}
+.hbar .track{height:12px;background:#1B1B22;border-radius:6px;overflow:hidden;position:relative}
+.hbar .fill{height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,#9F1239,var(--red-hi));box-shadow:0 0 18px -2px var(--red-glow);transition:width 1.6s cubic-bezier(.2,.7,.2,1)}
+.hbar:nth-child(2) .fill{background:linear-gradient(90deg,#1E3A8A,var(--blue))}
+.hbar:nth-child(3) .fill{background:linear-gradient(90deg,#14532D,var(--green))}
+.hbar:nth-child(4) .fill{background:linear-gradient(90deg,#0C4A6E,var(--sky))}
+.hbar:nth-child(5) .fill{background:linear-gradient(90deg,#3F3F46,#A1A1AA)}
+.hbar.in .fill{width:var(--w)}
+
+.donut-wrap{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;margin-top:18px}
+.donut{width:220px;height:220px}
+.donut circle.seg{fill:none;stroke-width:26;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dasharray 1.6s cubic-bezier(.2,.7,.2,1),opacity .3s}
+.donut.dim circle.seg{opacity:.35}
+.donut .center{font-family:var(--mono);font-size:30px;fill:var(--white);text-anchor:middle}
+.donut .cap{font-family:var(--mono);font-size:10px;fill:var(--mute);text-anchor:middle;letter-spacing:.12em}
+.legend{display:grid;gap:10px;font-size:14px}
+.legend div{display:flex;align-items:center;gap:10px;cursor:default;transition:color .2s}
+.legend div:hover{color:var(--white)}
+.legend i{width:10px;height:10px;border-radius:3px;flex:0 0 10px}
+.legend b{margin-left:auto;font-family:var(--mono);font-weight:500;color:var(--white)}
+
+/* Attack chain */
+.chain{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative;margin-top:20px}
+.chain::before{content:"";position:absolute;left:44px;right:44px;top:30px;height:2px;background:var(--border);z-index:0}
+.chain-line{position:absolute;left:44px;top:30px;height:2px;width:0;background:linear-gradient(90deg,var(--red),var(--red-soft));box-shadow:0 0 14px var(--red-glow);z-index:1;transition:width 2.6s cubic-bezier(.3,.6,.2,1)}
+.chain.in .chain-line{width:calc(100% - 88px)}
+.step{position:relative;z-index:2;padding:0 14px;text-align:center}
+.step .node{width:60px;height:60px;margin:0 auto;border-radius:50%;background:var(--bg);border:1px solid var(--red);display:grid;place-items:center;font-family:var(--mono);font-size:14px;color:var(--white);box-shadow:0 0 0 8px var(--bg),0 0 28px -8px var(--red-glow);opacity:0;transform:scale(.6);transition:opacity .5s,transform .5s cubic-bezier(.2,.9,.3,1.3)}
+.chain.in .step .node{opacity:1;transform:scale(1)}
+.chain.in .step:nth-child(1) .node{transition-delay:.1s}
+.chain.in .step:nth-child(2) .node{transition-delay:.7s}
+.chain.in .step:nth-child(3) .node{transition-delay:1.3s}
+.chain.in .step:nth-child(4) .node{transition-delay:1.9s}
+.chain.in .step:nth-child(5) .node{transition-delay:2.5s}
+.step h4{font-size:16px;margin:18px 0 8px}
+.step p{font-size:13px;color:var(--mute)}
+
+/* Heatmap */
+.heat{display:grid;grid-template-columns:150px repeat(6,1fr);gap:6px;margin-top:18px;font-family:var(--mono);font-size:11px}
+.heat .h{color:var(--mute);text-align:center;padding:6px 0;letter-spacing:.06em}
+.heat .r{color:#D1D5DB;display:flex;align-items:center;font-family:var(--sans);font-size:14px}
+.heat .c{height:38px;border-radius:6px;display:grid;place-items:center;color:var(--white);opacity:0;transform:scale(.8);transition:opacity .4s,transform .4s}
+.heat.in .c{opacity:1;transform:none}
+.heat .c.v0{background:#16161C}
+.heat .c.v1{background:#3F0D1E}
+.heat .c.v2{background:#65112F}
+.heat .c.v3{background:#9F1239}
+.heat .c.v4{background:var(--red-hi);box-shadow:0 0 18px -4px var(--red-glow)}
+
+/* Table */
+.tbl{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.tbl th,.tbl td{padding:16px 20px;text-align:left;border-bottom:1px solid var(--border)}
+.tbl th{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-weight:500;background:var(--bg-2)}
+.tbl td:first-child{color:var(--white);font-weight:600}
+.tbl tr:last-child td{border-bottom:0}
+.tbl tbody tr{transition:background .2s}
+.tbl tbody tr:hover{background:var(--surface-2)}
+.pill{font-family:var(--mono);font-size:11px;padding:4px 9px;border-radius:999px;border:1px solid var(--border-2);color:var(--slate);white-space:nowrap}
+.pill.hi{color:var(--red-soft);border-color:rgba(190,18,60,.5);background:rgba(190,18,60,.1)}
+.pill.md{color:#FCD34D;border-color:rgba(252,211,77,.4)}
+.pill.lo{color:var(--green);border-color:rgba(34,197,94,.4)}
+
+/* Controls */
+.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.control{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:30px;position:relative;overflow:hidden}
+.control .n{font-family:var(--mono);font-size:12px;color:var(--red-hi);letter-spacing:.1em}
+.control h3{font-size:21px;margin:12px 0 10px}
+.control p{font-size:15px}
+.control ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:8px;font-size:14px}
+.control li::before{content:"-";color:var(--red-hi);font-family:var(--mono);margin-right:10px}
+
+/* Methodology */
+.method{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.method div{background:var(--bg-2);border:1px solid var(--border);border-radius:14px;padding:26px}
+.method b{display:block;color:var(--white);margin-bottom:8px;font-size:16px}
+.method p{font-size:14px}
+
+/* Gated CTA */
+.cta{position:relative;overflow:hidden;background:radial-gradient(ellipse at 80% 0%,rgba(190,18,60,.25),transparent 60%),var(--surface);border:1px solid var(--border);border-radius:22px;padding:64px;display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+.cta h2{font-size:clamp(32px,4vw,48px)}
+.cta p{margin-top:16px;font-size:17px}
+.form{display:grid;gap:12px}
+.form label{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--mute);text-transform:uppercase}
+.form input,.form select{width:100%;height:48px;border-radius:9px;border:1px solid var(--border-2);background:var(--bg);color:var(--white);padding:0 14px;font:inherit;font-size:15px;transition:border-color .2s,box-shadow .2s}
+.form input:focus,.form select:focus{outline:none;border-color:var(--red-hi);box-shadow:0 0 0 3px rgba(190,18,60,.25)}
+.form .btn{width:100%;justify-content:center;margin-top:6px}
+.form small{font-size:12px;color:var(--mute)}
+.cover{position:relative;height:340px;border-radius:14px;background:linear-gradient(160deg,#16161C,#070709);border:1px solid var(--border-2);overflow:hidden;display:grid;place-items:center}
+.cover::before{content:"";position:absolute;inset:-40%;background:repeating-linear-gradient(115deg,transparent 0 26px,rgba(190,18,60,.08) 26px 27px);animation:drift 14s linear infinite}
+@keyframes drift{to{transform:translate(-120px,-60px)}}
+.cover .t{position:relative;text-align:left;padding:28px;width:100%;height:100%;display:flex;flex-direction:column;justify-content:space-between}
+.cover .t b{font-size:34px;color:var(--white);font-weight:900;letter-spacing:-.03em;line-height:1}
+.cover .t span{font-family:var(--mono);font-size:11px;color:var(--mute);letter-spacing:.14em}
+.cover .bar{height:4px;background:linear-gradient(90deg,var(--red),transparent);border-radius:2px}
+
+/* Footer */
+footer{border-top:1px solid var(--border);padding:64px 0 34px;background:#050507}
+.foot{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:36px}
+.foot h4{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:500;margin-bottom:16px}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:14px}
+.foot ul a:hover{color:var(--white)}
+.legal{margin-top:50px;padding-top:22px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;font-family:var(--mono);font-size:11px;color:var(--mute)}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+
+/* Responsive */
+@media (max-width:1080px){
+  .chart-grid{grid-template-columns:1fr}
+  .controls{grid-template-columns:1fr 1fr}
+  .cta{grid-template-columns:1fr;padding:44px}
+  .foot{grid-template-columns:1fr 1fr}
+  .sec-nav{display:none}
+}
+@media (max-width:820px){
+  .stats{grid-template-columns:1fr 1fr}
+  .stat:nth-child(2){border-right:0}
+  .stat:nth-child(-n+2){border-bottom:1px solid var(--border)}
+  .findings{grid-template-columns:1fr}
+  .chain{grid-template-columns:1fr;gap:28px}
+  .chain::before,.chain-line{display:none}
+  .method{grid-template-columns:1fr}
+  .heat{grid-template-columns:110px repeat(6,1fr);font-size:10px}
+  .donut-wrap{grid-template-columns:1fr;justify-items:center}
+  .controls{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .section{padding:84px 0}
+  .stats{grid-template-columns:1fr}
+  .stat{border-right:0;border-bottom:1px solid var(--border)}
+  .panel,.cta{padding:26px}
+  .foot{grid-template-columns:1fr}
+  .heat .r{font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+  .line-path{stroke-dashoffset:0}
+  .line-area,.pt{opacity:1}
+  .chain-line{width:calc(100% - 88px)}
+  .step .node{opacity:1;transform:none}
+  .hbar .fill{width:var(--w)}
+  .heat .c{opacity:1;transform:none}
+  .stat::before{transform:scaleX(1)}
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="top">
+  <div class="wrap nav-inner">
+    <a class="logo" href="../" aria-label="RedVector Security home">
+      <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="7" fill="#111115" stroke="#26262C"/><path d="M7 22 L14 10 L18 17 L21 13 L25 22" fill="none" stroke="#BE123C" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><rect x="6" y="24.5" width="20" height="1.8" fill="#BE123C"/></svg>
+      <span>REDVECTOR<span style="color:#BE123C">.</span>SEC<small>AI AGENT SECURITY</small></span>
+    </a>
+    <ul class="sec-nav" id="secNav">
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#findings">Findings</a></li>
+      <li><a href="#vectors">Vectors</a></li>
+      <li><a href="#sectors">Sectors</a></li>
+      <li><a href="#chain">Attack chain</a></li>
+      <li><a href="#controls">Controls</a></li>
+      <li><a href="#get">Get the report</a></li>
+    </ul>
+    <a class="btn btn-red" href="../#demo" style="height:40px;padding:0 16px;font-size:14px">Book a Session</a>
+  </div>
+  <div class="progress" id="progress"></div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero" id="overview">
+  <canvas class="hero-canvas" id="netCanvas" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="hero-inner">
+      <span class="notice">Illustrative data · replace with research before publishing</span>
+      <p class="eyebrow" style="margin-top:26px">Threat intelligence report · 2026 edition</p>
+      <h1>AI Agent <span class="glitch">Threat Report</span> 2026</h1>
+      <p class="hero-sub">How attackers are targeting autonomous agents, the tools they call and the memory they trust, and the controls that stop them at runtime.</p>
+      <div class="hero-meta">
+        <span>Format <b>Web report</b></span>
+        <span>Reading time <b>12 min</b></span>
+        <span>Coverage <b>LLM · RAG · Agents · MCP</b></span>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-red" href="#get">Get the full report
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#findings">Explore the findings</a>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true">SCROLL</div>
+</section>
+
+<!-- STATS -->
+<section class="stats" aria-label="Headline figures">
+  <div class="stat" data-count="4" data-suffix=""><div class="num"><span class="c">0</span></div><div class="lbl">Primary attack surfaces mapped</div><div class="tag">PROMPT · TOOL · MEMORY · AGENT-TO-AGENT</div></div>
+  <div class="stat" data-count="68" data-suffix="%"><div class="num"><span class="c">0</span><span>%</span></div><div class="lbl">Share of incidents entering through untrusted content</div><div class="tag">ILLUSTRATIVE</div></div>
+  <div class="stat" data-count="3.4" data-decimals="1" data-suffix="x"><div class="num"><span class="c">0</span><span>x</span></div><div class="lbl">Growth in agent-tool abuse since the last edition</div><div class="tag">ILLUSTRATIVE</div></div>
+  <div class="stat" data-count="100" data-suffix="ms"><div class="num">&lt;<span class="c">0</span><span>ms</span></div><div class="lbl">Target inline decision time for runtime guardrails</div><div class="tag">PLATFORM TARGET</div></div>
+</section>
+
+<!-- KEY FINDINGS -->
+<section class="section" id="findings">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Key findings</p>
+      <h2>Four shifts defining agent security in 2026.</h2>
+      <p>Agents turn language into action. That makes every input, retrieved document and tool response a potential control channel, and it changes what defenders must watch.</p>
+    </div>
+    <div class="findings">
+      <article class="finding reveal">
+        <span class="idx">01</span>
+        <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#E11D48" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3 L28 7 V16 C28 23 22 28 16 30 C10 28 4 23 4 16 V7 Z"/><path d="M11 16 H21 M16 11 V21"/></svg></div>
+        <h3>Injection moves into the data</h3>
+        <p>Instructions hidden in documents, web pages and tickets reach agents through normal retrieval. Attackers no longer need direct access to the prompt.</p>
+        <div class="big">→ indirect injection now leads reported agent incidents</div>
+      </article>
+      <article class="finding reveal d1">
+        <span class="idx">02</span>
+        <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="24" height="8" rx="2"/><rect x="4" y="18" width="24" height="8" rx="2"/><path d="M8 10h.01M8 22h.01M14 10h10M14 22h10"/></svg></div>
+        <h3>Tools become the blast radius</h3>
+        <p>Once an agent can call an export, payment or admin API, a single manipulated decision becomes a data loss or financial event.</p>
+        <div class="big">→ least privilege per tool call, not per agent</div>
+      </article>
+      <article class="finding reveal">
+        <span class="idx">03</span>
+        <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 26 L12 16 L18 20 L26 8"/><circle cx="26" cy="8" r="2"/><path d="M4 28 H28"/></svg></div>
+        <h3>Slow probing beats single-prompt filters</h3>
+        <p>Adversaries spread probing over many turns and sessions. Each request looks harmless alone; the pattern is the attack.</p>
+        <div class="big">→ detections need memory of the whole session</div>
+      </article>
+      <article class="finding reveal d1">
+        <span class="idx">04</span>
+        <div class="ico"><svg viewBox="0 0 32 32" fill="none" stroke="#FB7185" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="11"/><path d="M16 9v7l5 3"/></svg></div>
+        <h3>Identity is the new perimeter</h3>
+        <p>Agents act on behalf of users and other agents. Without delegation trails and short-lived credentials, no one can answer who authorised an action.</p>
+        <div class="big">→ every action traceable to a principal and a delegation chain</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- VECTORS -->
+<section class="section" id="vectors">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Attack vectors</p>
+      <h2>Where agent incidents begin.</h2>
+      <p>Share of observed agent incidents by initial vector. Switch the view to see how the mix changed across the period.</p>
+    </div>
+    <div class="chart-grid">
+      <div class="panel reveal">
+        <span class="notice" style="font-size:10px">Illustrative</span>
+        <h3 style="margin-top:18px">Incidents over time</h3>
+        <p class="sub">Monthly agent-related incidents, 2025 to 2026</p>
+        <div class="tabs" role="tablist" aria-label="Chart range">
+          <button role="tab" aria-selected="true" data-range="all">All</button>
+          <button role="tab" aria-selected="false" data-range="h1">H1</button>
+          <button role="tab" aria-selected="false" data-range="h2">H2</button>
+        </div>
+        <div class="chart-box" id="lineBox">
+          <svg viewBox="0 0 640 300" role="img" aria-label="Line chart of illustrative agent incidents over time">
+            <defs>
+              <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BE123C" stop-opacity=".45"/><stop offset="1" stop-color="#BE123C" stop-opacity="0"/></linearGradient>
+            </defs>
+            <g id="gridLines"></g>
+            <path class="line-area" id="lineArea" d=""/>
+            <path class="line-path" id="linePath" d=""/>
+            <g id="linePts"></g>
+            <g id="lineLabels"></g>
+          </svg>
+          <div class="tip" id="lineTip"></div>
+        </div>
+      </div>
+      <div class="panel reveal d1">
+        <span class="notice" style="font-size:10px">Illustrative</span>
+        <h3 style="margin-top:18px">Initial vector mix</h3>
+        <p class="sub">Share of incidents by first observed vector</p>
+        <div class="donut-wrap">
+          <svg class="donut" id="donut" viewBox="0 0 220 220" role="img" aria-label="Donut chart of initial attack vectors">
+            <circle cx="110" cy="110" r="84" fill="none" stroke="#1B1B22" stroke-width="26"/>
+            <g id="donutSegs"></g>
+            <text x="110" y="112" class="center" id="donutCenter">100%</text>
+            <text x="110" y="132" class="cap" id="donutCap">ALL VECTORS</text>
+          </svg>
+          <div class="legend" id="legend"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTORS -->
+<section class="section" id="sectors">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Targeted sectors</p>
+      <h2>Regulated industries carry the most exposure.</h2>
+      <p>Agents are deployed where data and decisions are most valuable. Bars show the share of observed incidents by sector.</p>
+    </div>
+    <div class="chart-grid">
+      <div class="panel reveal">
+        <span class="notice" style="font-size:10px">Illustrative</span>
+        <h3 style="margin-top:18px">Incidents by sector</h3>
+        <p class="sub">Percent of observed agent incidents</p>
+        <div class="hbars" id="hbars">
+          <div class="hbar" data-w="28"><div class="top"><span>Financial services</span><b>28%</b></div><div class="track"><div class="fill"></div></div></div>
+          <div class="hbar" data-w="22"><div class="top"><span>Healthcare</span><b>22%</b></div><div class="track"><div class="fill"></div></div></div>
+          <div class="hbar" data-w="19"><div class="top"><span>Public sector</span><b>19%</b></div><div class="track"><div class="fill"></div></div></div>
+          <div class="hbar" data-w="17"><div class="top"><span>Technology</span><b>17%</b></div><div class="track"><div class="fill"></div></div></div>
+          <div class="hbar" data-w="14"><div class="top"><span>Retail and ecommerce</span><b>14%</b></div><div class="track"><div class="fill"></div></div></div>
+        </div>
+      </div>
+      <div class="panel reveal d1">
+        <span class="notice" style="font-size:10px">Illustrative</span>
+        <h3 style="margin-top:18px">Vector by sector</h3>
+        <p class="sub">Hover a cell for the share of each vector</p>
+        <div class="heat" id="heat" aria-label="Heatmap of vectors by sector"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ATTACK CHAIN -->
+<section class="section" id="chain">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Anatomy of an agent attack</p>
+      <h2>A typical attack chain, step by step.</h2>
+      <p>The sequence below is representative of incidents we reviewed. Each step is an opportunity for a runtime control.</p>
+    </div>
+    <div class="panel reveal" style="padding:48px 34px">
+      <div class="chain" id="chainWrap">
+        <div class="chain-line"></div>
+        <div class="step"><div class="node">01</div><h4>Reconnaissance</h4><p>Probing agent endpoints and tool lists over several sessions.</p></div>
+        <div class="step"><div class="node">02</div><h4>Injection</h4><p>Instructions hidden in a retrieved document or ticket.</p></div>
+        <div class="step"><div class="node">03</div><h4>Tool abuse</h4><p>Agent calls a high-privilege export or payment tool.</p></div>
+        <div class="step"><div class="node">04</div><h4>Exfiltration</h4><p>Data leaves through a permitted but misused channel.</p></div>
+        <div class="step"><div class="node">05</div><h4>Persistence</h4><p>Poisoned memory keeps the attack alive in later sessions.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTROLS -->
+<section class="section" id="controls">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Recommended controls</p>
+      <h2>Stop each step where it happens.</h2>
+      <p>Map each control to the stage it breaks, then verify it with adversarial testing before you rely on it.</p>
+    </div>
+    <div class="controls">
+      <article class="control reveal">
+        <span class="n">CONTROL 01 · GUARD</span>
+        <h3>Inspect untrusted content inline</h3>
+        <p>Scan retrieved documents, tool responses and user input before the model acts on them.</p>
+        <ul><li>Injection and jailbreak detection</li><li>Poisoned tool-result blocking</li></ul>
+      </article>
+      <article class="control reveal d1">
+        <span class="n">CONTROL 02 · GATE</span>
+        <h3>Scope every tool call</h3>
+        <p>Issue short-lived credentials for each action, limited to what that action needs.</p>
+        <ul><li>Per-call least privilege</li><li>Human step-up for high-risk actions</li></ul>
+      </article>
+      <article class="control reveal d2">
+        <span class="n">CONTROL 03 · TRACE</span>
+        <h3>Record the delegation chain</h3>
+        <p>Log who asked, which agent acted and which tool ran, streamed to your SIEM.</p>
+        <ul><li>Session-level context</li><li>Audit evidence for regulators</li></ul>
+      </article>
+    </div>
+
+    <div style="margin-top:56px" class="reveal">
+      <table class="tbl" aria-label="Mapping of threats to frameworks">
+        <thead><tr><th>Threat</th><th>Severity</th><th>Framework reference</th><th>Primary control</th></tr></thead>
+        <tbody>
+          <tr><td>Indirect prompt injection</td><td><span class="pill hi">HIGH</span></td><td>OWASP LLM01</td><td>Guard</td></tr>
+          <tr><td>Excessive agent permissions</td><td><span class="pill hi">HIGH</span></td><td>OWASP Agentic</td><td>Gate</td></tr>
+          <tr><td>Poisoned retrieval store</td><td><span class="pill md">MEDIUM</span></td><td>OWASP LLM04 · ATLAS</td><td>Guard + Vault</td></tr>
+          <tr><td>Slow multi-session probing</td><td><span class="pill md">MEDIUM</span></td><td>MITRE ATLAS</td><td>Trace + Strike</td></tr>
+          <tr><td>Unlogged delegation</td><td><span class="pill lo">LOW</span></td><td>NIST AI RMF · MEASURE</td><td>Trace</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- METHODOLOGY -->
+<section class="section" id="method">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Methodology</p>
+      <h2>How this report was built.</h2>
+    </div>
+    <div class="method reveal">
+      <div><b>Evidence</b><p>Incident and red-team observations, normalised to a common taxonomy. Replace this text with your data sources before publishing.</p></div>
+      <div><b>Mapping</b><p>Threats are aligned to OWASP Top 10 for LLM and Agentic Applications, MITRE ATLAS and NIST AI RMF.</p></div>
+      <div><b>Limits</b><p>Charts on this page show illustrative values for layout. They are not measurements and must not be cited as research findings.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- GET THE REPORT -->
+<section class="section" id="get">
+  <div class="wrap">
+    <div class="cta reveal">
+      <div>
+        <p class="eyebrow">Full report</p>
+        <h2 style="margin-top:14px">Get the complete 2026 edition.</h2>
+        <p>Request the full report with the detailed attack chains, control mappings and an executive summary for your leadership team.</p>
+      </div>
+      <div>
+        <div class="cover" aria-hidden="true">
+          <div class="t">
+            <span>REDVECTOR · 2026</span>
+            <div><b>AI Agent<br>Threat Report</b></div>
+            <div class="bar"></div>
+          </div>
+        </div>
+      </div>
+      <form class="form" id="reqForm" style="grid-column:1/-1">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div><label for="fn">Full name</label><input id="fn" required autocomplete="name"></div>
+          <div><label for="em">Work email</label><input id="em" type="email" required autocomplete="email"></div>
+          <div><label for="co">Company</label><input id="co" autocomplete="organization"></div>
+          <div><label for="rl">Role</label>
+            <select id="rl"><option>CISO / security leader</option><option>Head of AI / ML</option><option>Security architect</option><option>Risk and compliance</option><option>Other</option></select>
+          </div>
+        </div>
+        <button class="btn btn-red" type="submit">Request the report</button>
+        <small>We'll send the report link to your work email. No spam, unsubscribe anytime.</small>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="logo" href="../">
+          <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="7" fill="#111115" stroke="#26262C"/><path d="M7 22 L14 10 L18 17 L21 13 L25 22" fill="none" stroke="#BE123C" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><rect x="6" y="24.5" width="20" height="1.8" fill="#BE123C"/></svg>
+          <span>REDVECTOR<span style="color:#BE123C">.</span>SEC</span>
+        </a>
+        <p style="font-size:14px;margin-top:16px;max-width:320px">Runtime security and offensive testing for AI agents. Part of EBIZMATRIX.</p>
+      </div>
+      <div><h4>Report</h4><ul><li><a href="#findings">Key findings</a></li><li><a href="#vectors">Attack vectors</a></li><li><a href="#sectors">Sectors</a></li><li><a href="#chain">Attack chain</a></li></ul></div>
+      <div><h4>Platform</h4><ul><li><a href="../">RedVector home</a></li><li><a href="../#solutions">Products</a></li><li><a href="../#services">Offensive AI</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="https://ebizmatrix.biz/">EBIZMATRIX</a></li><li><a href="../#demo">Book a Session</a></li><li><a href="#get">Get the report</a></li></ul></div>
+    </div>
+    <div class="legal"><span>&copy; 2026 RedVector Security. All rights reserved.</span><span>Charts are illustrative unless labelled as platform targets.</span></div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Reveal + in-view triggers */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.18 });
+  document.querySelectorAll('.reveal, .stat, .chart-box, .hbar, .heat, .chain').forEach(el => io.observe(el));
+
+  /* Count-up stats */
+  const countIO = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      const target = parseFloat(el.dataset.count);
+      const dec = parseInt(el.dataset.decimals || '0', 10);
+      const span = el.querySelector('.c');
+      el.classList.add('in');
+      if (reduce) { span.textContent = target.toFixed(dec); }
+      else {
+        const t0 = performance.now(), dur = 1600;
+        const step = t => {
+          const p = Math.min((t - t0) / dur, 1), eased = 1 - Math.pow(1 - p, 3);
+          span.textContent = (target * eased).toFixed(dec);
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }
+      countIO.unobserve(el);
+    });
+  }, { threshold: 0.4 });
+  document.querySelectorAll('.stat').forEach(el => countIO.observe(el));
+
+  /* Progress bar + section nav highlight */
+  const progress = document.getElementById('progress');
+  const links = [...document.querySelectorAll('#secNav a')];
+  const sections = links.map(a => document.querySelector(a.getAttribute('href')));
+  const onScroll = () => {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    progress.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`;
+    let idx = 0;
+    sections.forEach((s, i) => { if (s && s.getBoundingClientRect().top < innerHeight * 0.35) idx = i; });
+    links.forEach((a, i) => a.classList.toggle('on', i === idx));
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* Hero network canvas */
+  const cv = document.getElementById('netCanvas');
+  const cx = cv.getContext('2d');
+  let W, H, nodes = [], pulses = [];
+  const resize = () => {
+    const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+    W = cv.width = r.width * dpr; H = cv.height = r.height * dpr;
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const count = Math.round(Math.min(r.width * r.height / 16000, 90));
+    nodes = Array.from({ length: count }, () => ({
+      x: Math.random() * r.width, y: Math.random() * r.height,
+      vx: (Math.random() - .5) * .18, vy: (Math.random() - .5) * .18,
+      red: Math.random() < .12
+    }));
+  };
+  const frame = () => {
+    const w = W / (devicePixelRatio || 1), h = H / (devicePixelRatio || 1);
+    cx.clearRect(0, 0, w, h);
+    nodes.forEach(n => {
+      n.x += n.vx; n.y += n.vy;
+      if (n.x < 0 || n.x > w) n.vx *= -1;
+      if (n.y < 0 || n.y > h) n.vy *= -1;
+    });
+    for (let i = 0; i < nodes.length; i++) {
+      for (let j = i + 1; j < nodes.length; j++) {
+        const a = nodes[i], b = nodes[j], dx = a.x - b.x, dy = a.y - b.y, d = Math.hypot(dx, dy);
+        if (d < 130) {
+          cx.strokeStyle = `rgba(156,163,175,${(1 - d / 130) * .16})`;
+          cx.lineWidth = 1;
+          cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); cx.stroke();
+        }
+      }
+    }
+    if (Math.random() < .06 && nodes.length > 2) {
+      const a = nodes[(Math.random() * nodes.length) | 0], b = nodes[(Math.random() * nodes.length) | 0];
+      if (a !== b) pulses.push({ a, b, t: 0 });
+    }
+    pulses = pulses.filter(p => p.t < 1);
+    pulses.forEach(p => {
+      p.t += .018;
+      const x = p.a.x + (p.b.x - p.a.x) * p.t, y = p.a.y + (p.b.y - p.a.y) * p.t;
+      cx.fillStyle = 'rgba(251,113,133,.95)';
+      cx.beginPath(); cx.arc(x, y, 2.2, 0, Math.PI * 2); cx.fill();
+    });
+    nodes.forEach(n => {
+      cx.fillStyle = n.red ? 'rgba(225,29,72,.9)' : 'rgba(156,163,175,.45)';
+      cx.beginPath(); cx.arc(n.x, n.y, n.red ? 2.6 : 1.6, 0, Math.PI * 2); cx.fill();
+      if (n.red) {
+        cx.strokeStyle = 'rgba(225,29,72,.25)'; cx.lineWidth = 1;
+        cx.beginPath(); cx.arc(n.x, n.y, 7, 0, Math.PI * 2); cx.stroke();
+      }
+    });
+    if (!reduce) requestAnimationFrame(frame);
+  };
+  resize(); frame();
+  addEventListener('resize', () => { resize(); });
+
+  /* Line chart (illustrative monthly series) */
+  const series = {
+    all: [9, 12, 11, 16, 19, 24, 22, 29, 33, 31, 38, 42, 47, 52, 49, 58],
+    h1:  [9, 12, 11, 16, 19, 24, 22, 29],
+    h2:  [33, 31, 38, 42, 47, 52, 49, 58]
+  };
+  const labelsAll = ['J25','F','M','A','M','J','J','A','S','O','N','D','J26','F','M','A'];
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const mk = (tag, attrs, parent) => { const el = document.createElementNS(svgNS, tag); for (const k in attrs) el.setAttribute(k, attrs[k]); parent && parent.appendChild(el); return el; };
+  const PAD = { l: 44, r: 16, t: 20, b: 34 }, VW = 640, VH = 300;
+  const gl = document.getElementById('gridLines'), lp = document.getElementById('linePts'), ll = document.getElementById('lineLabels');
+  const linePath = document.getElementById('linePath'), lineArea = document.getElementById('lineArea');
+  const lineTip = document.getElementById('lineTip'), box = document.getElementById('lineBox');
+  const maxV = 60;
+  const xFor = (i, n) => PAD.l + (i * (VW - PAD.l - PAD.r)) / Math.max(n - 1, 1);
+  const yFor = v => PAD.t + (VH - PAD.t - PAD.b) * (1 - v / maxV);
+  const drawLine = key => {
+    const d = series[key], n = d.length, labels = key === 'all' ? labelsAll : key === 'h1' ? labelsAll.slice(0, 8) : labelsAll.slice(8);
+    gl.innerHTML = ''; lp.innerHTML = ''; ll.innerHTML = '';
+    [0, 15, 30, 45, 60].forEach(v => {
+      mk('line', { x1: PAD.l, x2: VW - PAD.r, y1: yFor(v), y2: yFor(v), class: 'grid-line' }, gl);
+      const t = mk('text', { x: PAD.l - 10, y: yFor(v) + 4, 'text-anchor': 'end', class: 'axis' }, gl); t.textContent = v;
+    });
+    let pts = d.map((v, i) => [xFor(i, n), yFor(v)]);
+    let path = `M${pts[0][0]},${pts[0][1]}`;
+    for (let i = 1; i < pts.length; i++) {
+      const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], cxm = (x0 + x1) / 2;
+      path += ` C${cxm},${y0} ${cxm},${y1} ${x1},${y1}`;
+    }
+    linePath.setAttribute('d', path);
+    lineArea.setAttribute('d', `${path} L${pts[n - 1][0]},${VH - PAD.b} L${pts[0][0]},${VH - PAD.b} Z`);
+    pts.forEach(([x, y], i) => {
+      const c = mk('circle', { cx: x, cy: y, r: 5, class: 'pt' }, lp);
+      c.style.transitionDelay = `${1.8 + i * 0.05}s`;
+      c.addEventListener('mouseenter', () => showTip(x, y, labels[i], d[i]));
+      c.addEventListener('mouseleave', hideTip);
+      c.addEventListener('focus', () => showTip(x, y, labels[i], d[i]));
+      c.addEventListener('blur', hideTip);
+      c.setAttribute('tabindex', '0');
+    });
+    labels.forEach((lab, i) => { const t = mk('text', { x: xFor(i, n), y: VH - 10, 'text-anchor': 'middle', class: 'axis' }, ll); t.textContent = lab; });
+  };
+  const showTip = (x, y, lab, v) => {
+    const sx = x * (box.clientWidth / VW), sy = y * (box.clientHeight / VH);
+    lineTip.textContent = `${lab} · ${v} incidents`;
+    lineTip.style.left = sx + 'px'; lineTip.style.top = sy + 'px';
+    lineTip.classList.add('show');
+  };
+  const hideTip = () => lineTip.classList.remove('show');
+  drawLine('all');
+  document.querySelectorAll('[data-range]').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-range]').forEach(b => b.setAttribute('aria-selected', String(b === btn)));
+    linePath.style.transition = 'none'; lineArea.style.transition = 'none';
+    linePath.style.strokeDashoffset = 1200; lineArea.style.opacity = 0;
+    drawLine(btn.dataset.range);
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      linePath.style.transition = ''; lineArea.style.transition = '';
+      linePath.style.strokeDashoffset = 0; lineArea.style.opacity = 1;
+      box.querySelectorAll('.pt').forEach(p => p.style.opacity = 1);
+    }));
+  }));
+
+  /* Donut (illustrative vector mix) */
+  const vectors = [
+    { name: 'Prompt injection', v: 34, c: '#E11D48' },
+    { name: 'Tool and MCP abuse', v: 24, c: '#3B82F6' },
+    { name: 'Poisoned retrieval', v: 18, c: '#22C55E' },
+    { name: 'Credential misuse', v: 14, c: '#38BDF8' },
+    { name: 'Other', v: 10, c: '#6B7280' }
+  ];
+  const R = 84, C = 2 * Math.PI * R, segs = document.getElementById('donutSegs');
+  const legend = document.getElementById('legend');
+  let acc = 0;
+  vectors.forEach((s, i) => {
+    const len = (s.v / 100) * C;
+    const c = mk('circle', { cx: 110, cy: 110, r: R, class: 'seg', stroke: s.c, 'stroke-dasharray': `0 ${C}`, 'stroke-dashoffset': -acc }, segs);
+    c.dataset.len = len;
+    c.dataset.i = i;
+    c.addEventListener('mouseenter', () => focusSeg(i));
+    c.addEventListener('mouseleave', () => focusSeg(-1));
+    acc += len;
+    const row = document.createElement('div');
+    row.innerHTML = `<i style="background:${s.c}"></i><span>${s.name}</span><b>${s.v}%</b>`;
+    row.addEventListener('mouseenter', () => focusSeg(i));
+    row.addEventListener('mouseleave', () => focusSeg(-1));
+    legend.appendChild(row);
+  });
+  const focusSeg = i => {
+    const donut = document.getElementById('donut');
+    donut.classList.toggle('dim', i >= 0);
+    segs.querySelectorAll('circle').forEach((c, j) => { c.style.opacity = i < 0 || i === j ? 1 : .3; });
+    const cen = document.getElementById('donutCenter'), cap = document.getElementById('donutCap');
+    if (i >= 0) { cen.textContent = vectors[i].v + '%'; cap.textContent = vectors[i].name.toUpperCase(); }
+    else { cen.textContent = '100%'; cap.textContent = 'ALL VECTORS'; }
+  };
+  const donutIO = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    segs.querySelectorAll('circle').forEach(c => c.setAttribute('stroke-dasharray', `${c.dataset.len} ${C}`));
+    donutIO.disconnect();
+  }), { threshold: 0.3 });
+  donutIO.observe(document.getElementById('donut'));
+
+  /* Horizontal bars */
+  const hbIO = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.querySelectorAll('.hbar').forEach((b, i) => {
+      setTimeout(() => { b.classList.add('in'); b.querySelector('.fill').style.setProperty('--w', b.dataset.w + '%'); b.querySelector('.fill').style.width = b.dataset.w + '%'; }, i * 140);
+    });
+    hbIO.unobserve(e.target);
+  }), { threshold: 0.3 });
+  hbIO.observe(document.getElementById('hbars'));
+
+  /* Heatmap */
+  const sectors = ['Finance', 'Health', 'Public', 'Tech', 'Retail'];
+  const cols = ['Injection', 'Tool', 'RAG', 'Creds', 'Memory', 'Other'];
+  const grid = [
+    [4, 4, 3, 2, 2, 0],
+    [3, 3, 4, 1, 2, 1],
+    [2, 3, 2, 2, 1, 0],
+    [4, 2, 2, 1, 3, 1],
+    [3, 2, 1, 1, 1, 0]
+  ];
+  const heat = document.getElementById('heat');
+  heat.style.gridTemplateColumns = `150px repeat(${cols.length},1fr)`;
+  heat.appendChild(Object.assign(document.createElement('div'), { className: 'h' }));
+  cols.forEach(c => { const d = document.createElement('div'); d.className = 'h'; d.textContent = c.toUpperCase(); heat.appendChild(d); });
+  sectors.forEach((s, r) => {
+    const label = document.createElement('div'); label.className = 'r'; label.textContent = s; heat.appendChild(label);
+    cols.forEach((c, k) => {
+      const cell = document.createElement('div');
+      const v = grid[r][k];
+      cell.className = `c v${v}`;
+      cell.title = `${s} · ${c}: ${['very low','low','moderate','high','very high'][v]} (illustrative)`;
+      cell.setAttribute('aria-label', cell.title);
+      cell.style.transitionDelay = `${(r * cols.length + k) * 40}ms`;
+      heat.appendChild(cell);
+    });
+  });
+
+  /* Attack chain line */
+  const chainWrap = document.getElementById('chainWrap');
+  const chIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { chainWrap.classList.add('in'); chIO.disconnect(); } }), { threshold: 0.35 });
+  chIO.observe(chainWrap);
+
+  /* Request form (no backend: opens an email draft) */
+  document.getElementById('reqForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.target;
+    const body = `Name: ${f.fn.value}\nEmail: ${f.em.value}\nCompany: ${f.co.value}\nRole: ${f.rl.value}\n\nPlease send me the AI Agent Threat Report 2026.`;
+    location.href = `mailto:sales@redvector.example?subject=${encodeURIComponent('Request: AI Agent Threat Report 2026')}&body=${encodeURIComponent(body)}`;
+  });
+})();
+</script>
+</body>
+</html>
