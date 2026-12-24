@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RedVector Security - Runtime Guardrails and Offensive Testing for AI Agents</title>
+<meta name="description" content="RedVector Security, part of EBIZMATRIX: runtime guardrails, an identity-aware AI gateway and human-led offensive testing for AI agents, RAG pipelines and AI APIs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070709; --surface:#111115; --surface-2:#16161C; --border:#26262C;
+  --red:#BE123C; --red-hi:#9F1239; --red-glow:rgba(190,18,60,.35);
+  --white:#F9FAFB; --slate:#9CA3AF; --mute:#6B7280;
+  --sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--slate);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{color:var(--white);margin:0;letter-spacing:-.02em;line-height:1.15}
+p{margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.mono{font-family:var(--mono)}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.section{padding:112px 0;border-top:1px solid var(--border)}
+.section-head{max-width:720px;margin-bottom:56px}
+.section-head h2{font-size:clamp(30px,4vw,44px);margin-top:14px}
+.section-head p{margin-top:16px;font-size:17px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 22px;border-radius:8px;font-weight:600;font-size:15px;border:1px solid transparent;cursor:pointer;transition:background .2s,border-color .2s,transform .2s;white-space:nowrap}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 0 0 0 var(--red-glow)}
+.btn-red:hover{background:var(--red-hi);box-shadow:0 0 28px -4px var(--red-glow)}
+.btn-ghost{border-color:var(--border);color:var(--white);background:transparent}
+.btn-ghost:hover{border-color:#3A3A44;background:var(--surface)}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+/* Nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(7,7,9,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--white);font-weight:700;letter-spacing:.02em;font-size:15px}
+.logo small{display:block;font-family:var(--mono);font-size:10px;font-weight:500;color:var(--mute);letter-spacing:.16em}
+.nav-links{display:flex;gap:30px;list-style:none;margin:0;padding:0}
+.nav-links a{font-size:14px;font-weight:500;color:var(--slate);transition:color .2s}
+.nav-links a:hover{color:var(--white)}
+.nav-cta{display:flex;align-items:center;gap:16px}
+.menu-btn{display:none;background:none;border:1px solid var(--border);border-radius:8px;color:var(--white);width:42px;height:42px;cursor:pointer}
+.mobile-menu{display:none;border-top:1px solid var(--border);padding:12px 24px 20px}
+.mobile-menu a{display:block;padding:12px 0;color:var(--slate);border-bottom:1px solid var(--border)}
+.mobile-menu.open{display:block}
+
+/* Hero */
+.hero{position:relative;padding:96px 0 88px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:64px 64px;opacity:.35;mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 75%);pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:1fr;gap:64px}
+.hero h1{font-size:clamp(40px,6vw,68px);font-weight:800;margin-top:20px}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero-lead{font-size:19px;max-width:640px;margin-top:24px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.hero-proof{display:flex;flex-wrap:wrap;gap:28px;margin-top:44px;font-family:var(--mono);font-size:12px;color:var(--mute)}
+.hero-proof span b{color:var(--white);font-weight:500}
+.diagram{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px 16px 14px;box-shadow:0 30px 80px -30px rgba(0,0,0,.8);margin:0}
+.diagram-top{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--mute);letter-spacing:.08em;padding:0 6px 12px}
+.diagram-top .live{color:var(--red)}
+.diagram-top .live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-right:6px;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.2}}
+.diagram svg{width:100%;height:auto;display:block}
+.flow{stroke:var(--slate);stroke-width:1.5;fill:none;stroke-dasharray:6 10;animation:flow 1.4s linear infinite;opacity:.9}
+.flow.red{stroke:var(--red)}
+.flow.rogue{stroke:var(--red);stroke-dasharray:3 6;animation:flow 1s linear infinite reverse;opacity:.55}
+.flow.slow{animation-duration:2.6s}
+@keyframes flow{to{stroke-dashoffset:-32}}
+.ring{transform-origin:center;transform-box:fill-box;animation:ring 2.4s ease-out infinite}
+@keyframes ring{0%{opacity:.7;transform:scale(.9)}100%{opacity:0;transform:scale(1.25)}}
+.node-label{font-family:var(--mono);font-size:12px;fill:var(--white)}
+.node-sub{font-family:var(--mono);font-size:10px;fill:var(--mute)}
+.diagram-legend{display:flex;flex-wrap:wrap;gap:18px;font-family:var(--mono);font-size:11px;color:var(--mute);padding:14px 6px 2px;border-top:1px solid var(--border);margin-top:12px}
+.diagram-legend i{display:inline-block;width:18px;height:2px;vertical-align:middle;margin-right:8px;background:var(--slate)}
+.diagram-legend .r i{background:var(--red)}
+
+/* Pipeline */
+.pipeline-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:var(--surface)}
+.step-btn{all:unset;box-sizing:border-box;cursor:pointer;padding:26px 24px;border-right:1px solid var(--border);position:relative;transition:background .25s}
+.step-btn:last-child{border-right:0}
+.step-btn:hover{background:var(--surface-2)}
+.step-btn .n{font-family:var(--mono);font-size:12px;color:var(--mute)}
+.step-btn h3{font-size:22px;margin-top:10px;color:var(--slate);transition:color .25s}
+.step-btn::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.step-btn[aria-selected="true"]{background:var(--surface-2)}
+.step-btn[aria-selected="true"] h3{color:var(--white)}
+.step-btn[aria-selected="true"] .n{color:var(--red)}
+.step-btn[aria-selected="true"]::after{transform:scaleX(1)}
+.step-panel{margin-top:20px;display:grid;grid-template-columns:1.1fr .9fr;gap:20px}
+.panel-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:34px}
+.panel-card h3{font-size:26px;margin-bottom:14px}
+.panel-card ul{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+.panel-card li{display:flex;gap:12px;color:var(--slate);font-size:15px}
+.panel-card li::before{content:"";flex:0 0 6px;height:6px;margin-top:9px;border-radius:50%;background:var(--red)}
+.telemetry{font-family:var(--mono);font-size:13px;line-height:1.9;color:var(--slate);background:#0B0B0E;border:1px solid var(--border);border-radius:10px;padding:20px 22px;white-space:pre;overflow-x:auto}
+.telemetry .k{color:var(--mute)}
+.telemetry .v{color:var(--white)}
+.telemetry .bad{color:var(--red)}
+.telemetry .ok{color:#86EFAC}
+.fade{animation:fadein .4s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* Products */
+.products{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.product{background:var(--surface);padding:30px 24px;display:flex;flex-direction:column;gap:14px;transition:background .25s}
+.product:hover{background:var(--surface-2)}
+.product .tag{font-family:var(--mono);font-size:11px;color:var(--mute);letter-spacing:.1em;text-transform:uppercase}
+.product h3{font-size:20px}
+.product p{font-size:14px;line-height:1.6}
+.product .plane{margin-top:auto;padding-top:16px;border-top:1px solid var(--border);font-family:var(--mono);font-size:11px;color:var(--mute);display:grid;gap:6px}
+.product .plane b{color:var(--white);font-weight:500}
+.product.primary{box-shadow:inset 0 2px 0 var(--red)}
+.product.primary h3::after{content:"Core";margin-left:10px;vertical-align:middle;font-family:var(--mono);font-size:10px;font-weight:500;color:var(--red);border:1px solid rgba(190,18,60,.4);border-radius:4px;padding:2px 6px}
+.compare{margin-top:48px;border:1px solid var(--border);border-radius:14px;overflow-x:auto;background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:720px}
+th,td{padding:16px 20px;text-align:left;border-bottom:1px solid var(--border)}
+th{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-weight:500}
+td:first-child{color:var(--white);font-weight:600}
+td .yes{color:var(--red);font-family:var(--mono)}
+td .no{color:#3F3F46;font-family:var(--mono)}
+tr:last-child td{border-bottom:0}
+
+/* Capabilities */
+.caps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cap{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:32px;position:relative}
+.cap .idx{font-family:var(--mono);font-size:12px;color:var(--red)}
+.cap h3{font-size:22px;margin:14px 0 12px}
+.cap p{font-size:15px}
+.cap-layers{display:grid;gap:8px;margin-top:22px}
+.cap-layers div{font-family:var(--mono);font-size:12px;color:var(--slate);border:1px solid var(--border);border-radius:6px;padding:8px 10px;background:#0B0B0E}
+.cap-layers div b{color:var(--white);font-weight:500}
+
+/* Offensive services */
+.svc-principle{display:flex;gap:18px;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--red);border-radius:12px;padding:24px 28px;margin-bottom:20px}
+.svc-principle b{color:var(--white);font-size:17px;display:block;margin-bottom:4px}
+.svc-principle p{font-size:15px}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.svc-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:32px;display:flex;flex-direction:column;gap:14px}
+.svc-card h3{font-size:21px}
+.svc-card p{font-size:15px}
+.svc-card .idx{font-family:var(--mono);font-size:12px;color:var(--red)}
+.coverage{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.coverage span{font-family:var(--mono);font-size:12px;color:var(--slate);border:1px solid var(--border);border-radius:6px;padding:6px 10px;background:#0B0B0E}
+.svc-card.span-2{grid-column:span 2}
+.deliv-wrap{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+.dash{background:#0B0B0E;border:1px solid var(--border);border-radius:10px;padding:18px;font-family:var(--mono);font-size:12px;color:var(--mute);display:grid;gap:12px;margin-top:6px}
+.dash .row{display:grid;grid-template-columns:120px 1fr 52px;gap:12px;align-items:center}
+.dash .bar{height:8px;background:#1C1C22;border-radius:4px;overflow:hidden}
+.dash .bar i{display:block;height:100%;background:var(--red);border-radius:4px}
+.dash .bar i.m{background:#52525B}
+.dash .bar i.l{background:#3F3F46}
+.dash .score{color:var(--white);text-align:right}
+.repro{font-family:var(--mono);font-size:12px;line-height:1.8;color:var(--slate);background:#0B0B0E;border:1px solid var(--border);border-radius:10px;padding:18px;white-space:pre;overflow-x:auto;margin-top:6px}
+.repro .k{color:var(--mute)}
+.repro .bad{color:var(--red)}
+.timeline{position:relative;margin-top:72px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.timeline::before{content:"";position:absolute;left:24px;right:24px;top:21px;height:1px;background:linear-gradient(90deg,var(--red),var(--border) 40%,var(--border))}
+.tl-step{position:relative;padding-top:0}
+.tl-dot{position:relative;width:44px;height:44px;border-radius:50%;background:var(--bg);border:1px solid var(--red);display:grid;place-items:center;font-family:var(--mono);font-size:13px;color:var(--white);box-shadow:0 0 0 6px var(--bg),0 0 24px -6px var(--red-glow)}
+.tl-step .n{font-family:var(--mono);font-size:11px;color:var(--mute);margin-top:22px;letter-spacing:.1em}
+.tl-step h4{font-size:18px;margin:8px 0 10px}
+.tl-step p{font-size:14px}
+
+/* Architecture / metrics */
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--border);border-radius:14px;background:var(--surface);overflow:hidden}
+.metric{padding:36px 28px;border-right:1px solid var(--border)}
+.metric:last-child{border-right:0}
+.metric .val{font-family:var(--mono);font-size:clamp(30px,3.6vw,42px);font-weight:600;color:var(--white);letter-spacing:-.02em}
+.metric .val span{color:var(--red)}
+.metric .lbl{margin-top:10px;font-size:14px}
+.metric .sub{margin-top:6px;font-family:var(--mono);font-size:11px;color:var(--mute)}
+
+/* Deployment */
+.deploy{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.deploy-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:34px 30px;display:flex;flex-direction:column;gap:16px;transition:border-color .25s,transform .25s}
+.deploy-card:hover{border-color:#3A3A44;transform:translateY(-3px)}
+.deploy-card.featured{border-color:rgba(190,18,60,.55);box-shadow:0 0 0 1px rgba(190,18,60,.2),0 30px 60px -30px var(--red-glow)}
+.deploy-card .badge{align-self:flex-start;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--mute);border:1px solid var(--border);border-radius:999px;padding:4px 10px}
+.deploy-card.featured .badge{color:var(--red);border-color:rgba(190,18,60,.5)}
+.deploy-card h3{font-size:24px}
+.deploy-card ul{margin:0;padding:0;list-style:none;display:grid;gap:10px;font-size:14px;margin-top:4px}
+.deploy-card li{display:flex;gap:10px}
+.deploy-card li::before{content:"-";color:var(--red);font-family:var(--mono)}
+.deploy-card .arch{margin-top:auto;font-family:var(--mono);font-size:12px;color:var(--mute);border-top:1px solid var(--border);padding-top:16px}
+
+/* Governance */
+.gov{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.gov-item{border:1px solid var(--border);border-radius:12px;padding:22px 20px;background:var(--surface)}
+.gov-item .code{font-family:var(--mono);font-size:11px;color:var(--red);letter-spacing:.08em}
+.gov-item h4{font-size:16px;margin:10px 0 6px}
+.gov-item p{font-size:13px}
+
+/* CTA */
+.cta{position:relative;padding:120px 0;border-top:1px solid var(--border);overflow:hidden;text-align:center}
+.cta::before{content:"";position:absolute;left:50%;top:50%;width:900px;height:520px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(190,18,60,.22),transparent);pointer-events:none}
+.cta h2{position:relative;font-size:clamp(36px,5.4vw,62px);font-weight:800;max-width:900px;margin:18px auto 0}
+.cta h2 span{color:var(--red)}
+.cta p{position:relative;max-width:620px;margin:22px auto 0;font-size:18px}
+.cta .hero-actions{justify-content:center;position:relative}
+.cta-note{position:relative;margin-top:22px;font-family:var(--mono);font-size:12px;color:var(--mute)}
+
+/* Footer */
+footer{border-top:1px solid var(--border);padding:72px 0 36px;background:#050507}
+.foot{display:grid;grid-template-columns:1.6fr repeat(4,1fr);gap:40px}
+.foot h4{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:500;margin-bottom:18px}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:11px;font-size:14px}
+.foot ul a:hover{color:var(--white)}
+.foot p{font-size:14px;margin-top:16px;max-width:320px}
+.legal{margin-top:56px;padding-top:24px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-family:var(--mono);font-size:11px;color:var(--mute)}
+
+/* Responsive */
+@media (min-width:980px){.hero-grid{grid-template-columns:1fr 1.05fr;align-items:center}}
+@media (max-width:1180px){
+  .nav-links{gap:22px}
+}
+@media (max-width:1080px){
+  .products{grid-template-columns:repeat(2,1fr)}
+  .products .product:last-child{grid-column:span 2}
+  .gov{grid-template-columns:repeat(2,1fr)}
+  .foot{grid-template-columns:1fr 1fr}
+  .svc-grid{grid-template-columns:1fr 1fr}
+  .svc-card.span-2{grid-column:span 2}
+}
+@media (max-width:960px){
+  .nav-links,.nav-cta .btn-ghost{display:none}
+  .menu-btn{display:inline-flex;align-items:center;justify-content:center}
+  .caps,.deploy{grid-template-columns:1fr}
+  .step-panel{grid-template-columns:1fr}
+  .pipeline-steps{grid-template-columns:1fr 1fr}
+  .step-btn:nth-child(2){border-right:0}
+  .step-btn:nth-child(-n+2){border-bottom:1px solid var(--border)}
+  .metrics{grid-template-columns:1fr 1fr}
+  .metric:nth-child(2){border-right:0}
+  .metric:nth-child(-n+2){border-bottom:1px solid var(--border)}
+  .deliv-wrap{grid-template-columns:1fr}
+  .timeline{grid-template-columns:1fr 1fr;row-gap:44px}
+  .timeline::before{display:none}
+}
+@media (max-width:640px){
+  .section{padding:80px 0}
+  .products{grid-template-columns:1fr}
+  .products .product:last-child{grid-column:auto}
+  .pipeline-steps{grid-template-columns:1fr}
+  .step-btn{border-right:0;border-bottom:1px solid var(--border)}
+  .step-btn:nth-child(-n+2){border-bottom:1px solid var(--border)}
+  .metrics{grid-template-columns:1fr}
+  .metric{border-right:0;border-bottom:1px solid var(--border)}
+  .metric:last-child{border-bottom:0}
+  .gov{grid-template-columns:1fr}
+  .svc-grid{grid-template-columns:1fr}
+  .svc-card.span-2{grid-column:auto}
+  .timeline{grid-template-columns:1fr}
+  .foot{grid-template-columns:1fr}
+  .nav-cta .btn-red{height:40px;padding:0 14px;font-size:14px}
+  .dash .row{grid-template-columns:90px 1fr 44px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="top">
+  <div class="wrap nav-inner">
+    <a class="logo" href="#top" aria-label="RedVector Security home">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="1" y="1" width="30" height="30" rx="7" fill="#111115" stroke="#26262C"/>
+        <path d="M7 22 L14 10 L18 17 L21 13 L25 22" fill="none" stroke="#BE123C" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+        <rect x="6" y="24.5" width="20" height="1.8" fill="#BE123C"/>
+      </svg>
+      <span>REDVECTOR<span style="color:#BE123C">.</span>SEC<small>AI AGENT SECURITY</small></span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="#platform">Platform</a></li>
+        <li><a href="#solutions">Solutions</a></li>
+        <li><a href="#services">Offensive AI</a></li>
+        <li><a href="#architecture">Architecture</a></li>
+        <li><a href="#resources">Resources</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-red" href="#demo">Book a Demo</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#platform">Platform</a>
+    <a href="#solutions">Solutions</a>
+    <a href="#services">Offensive AI</a>
+    <a href="#architecture">Architecture</a>
+    <a href="#resources">Resources</a>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Runtime security for agentic AI</p>
+      <h1>Your agents act. <em>We decide</em> what they are allowed to do.</h1>
+      <p class="hero-lead">RedVector inspects every prompt, document, tool response and MCP call before it executes. It blocks prompt injection, poisoned tool results and rogue agent actions inline, and gives your SOC the full delegation trail.</p>
+      <div class="hero-actions">
+        <a class="btn btn-red" href="#demo">Book a Demo
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#services">Offensive AI Testing</a>
+      </div>
+      <div class="hero-proof">
+        <span><b>&lt;100ms</b> p95 inline</span>
+        <span><b>OWASP LLM</b> &amp; Agentic aligned</span>
+        <span><b>SaaS · Hybrid · Air-gapped</b></span>
+      </div>
+    </div>
+
+    <figure class="diagram" aria-label="Diagram: an AI agent's requests pass through the RedVector Runtime Guardrail before reaching tools, APIs and MCP servers. Injected requests are blocked.">
+      <div class="diagram-top"><span>RUNTIME PATH · INLINE</span><span class="live">ENFORCING</span></div>
+      <svg viewBox="0 0 960 380" role="img" aria-hidden="true">
+        <defs>
+          <radialGradient id="gglow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#BE123C" stop-opacity=".35"/>
+            <stop offset="100%" stop-color="#BE123C" stop-opacity="0"/>
+          </radialGradient>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#9CA3AF"/></marker>
+          <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#BE123C"/></marker>
+        </defs>
+
+        <g stroke="#1C1C22" stroke-width="1">
+          <path d="M0 95H960M0 190H960M0 285H960"/>
+        </g>
+
+        <g>
+          <rect x="30" y="130" width="190" height="120" rx="12" fill="#0B0B0E" stroke="#3A3A44"/>
+          <text x="48" y="165" class="node-sub">AGENT · PLANNER</text>
+          <text x="48" y="194" class="node-label" font-size="18" font-family="Inter,sans-serif" font-weight="700">Autonomous Agent</text>
+          <text x="48" y="218" class="node-sub">scoped id · sess 7f3a</text>
+          <circle cx="206" cy="146" r="4" fill="#86EFAC"/>
+        </g>
+
+        <g>
+          <circle cx="480" cy="190" r="110" fill="url(#gglow)"/>
+          <circle class="ring" cx="480" cy="190" r="78" fill="none" stroke="#BE123C" stroke-width="1.5"/>
+          <rect x="390" y="110" width="180" height="160" rx="14" fill="#111115" stroke="#BE123C" stroke-width="1.8"/>
+          <text x="408" y="140" class="node-sub" fill="#BE123C">INLINE FIREWALL</text>
+          <text x="408" y="168" class="node-label" font-size="17" font-family="Inter,sans-serif" font-weight="700">RedVector Guard</text>
+          <text x="408" y="192" class="node-sub">inspect · classify · decide</text>
+          <rect x="408" y="212" width="144" height="26" rx="5" fill="#BE123C" fill-opacity=".14"/>
+          <text x="418" y="229" class="node-sub" fill="#F9FAFB">&lt;100ms p95</text>
+        </g>
+
+        <g>
+          <rect x="730" y="28" width="200" height="72" rx="10" fill="#0B0B0E" stroke="#3A3A44"/>
+          <text x="748" y="56" class="node-label" font-size="14" font-family="Inter,sans-serif" font-weight="600">MCP Servers</text>
+          <text x="748" y="78" class="node-sub">tool calls</text>
+
+          <rect x="730" y="154" width="200" height="72" rx="10" fill="#0B0B0E" stroke="#3A3A44"/>
+          <text x="748" y="182" class="node-label" font-size="14" font-family="Inter,sans-serif" font-weight="600">External APIs</text>
+          <text x="748" y="204" class="node-sub">REST · GraphQL</text>
+
+          <rect x="730" y="280" width="200" height="72" rx="10" fill="#0B0B0E" stroke="#3A3A44"/>
+          <text x="748" y="308" class="node-label" font-size="14" font-family="Inter,sans-serif" font-weight="600">Agents &amp; Data</text>
+          <text x="748" y="330" class="node-sub">agent-to-agent · RAG</text>
+        </g>
+
+        <path class="flow" d="M220 190 H390" marker-end="url(#arr)"/>
+        <path class="flow" d="M570 150 C 640 150, 660 64, 728 64" marker-end="url(#arr)"/>
+        <path class="flow slow" d="M570 190 H728" marker-end="url(#arr)"/>
+        <path class="flow" d="M570 230 C 640 230, 660 316, 728 316" marker-end="url(#arr)"/>
+
+        <path class="flow rogue" d="M190 130 C 250 40, 330 40, 400 112" marker-end="url(#arrR)"/>
+        <g>
+          <circle cx="330" cy="48" r="13" fill="#070709" stroke="#BE123C" stroke-width="1.5"/>
+          <path d="M324 42 L336 54 M336 42 L324 54" stroke="#BE123C" stroke-width="2" stroke-linecap="round"/>
+          <text x="352" y="26" class="node-sub" fill="#BE123C">BLOCKED · prompt injection</text>
+        </g>
+
+        <text x="232" y="180" class="node-sub">request</text>
+        <text x="590" y="58" class="node-sub">allow</text>
+        <text x="590" y="356" class="node-sub">allow</text>
+      </svg>
+      <figcaption class="diagram-legend">
+        <span><i></i>Permitted, least-privilege call</span>
+        <span class="r"><i></i>Inspected, blocked or flagged</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ PIPELINE ============ -->
+<section class="section" id="platform">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">The enforcement pipeline</p>
+      <h2>Four stages. One inline control plane.</h2>
+      <p>Every agent action moves through the same loop: collect the evidence, detect the threat in context, enforce a policy decision, then observe the outcome for audit and tuning.</p>
+    </div>
+
+    <div class="pipeline-steps" role="tablist" aria-label="Pipeline stages">
+      <button class="step-btn" role="tab" id="tab-0" aria-controls="stagePanel" aria-selected="true" data-step="0">
+        <div class="n">01 / COLLECT</div><h3>Collect</h3>
+      </button>
+      <button class="step-btn" role="tab" id="tab-1" aria-controls="stagePanel" aria-selected="false" data-step="1" tabindex="-1">
+        <div class="n">02 / DETECT</div><h3>Detect</h3>
+      </button>
+      <button class="step-btn" role="tab" id="tab-2" aria-controls="stagePanel" aria-selected="false" data-step="2" tabindex="-1">
+        <div class="n">03 / ENFORCE</div><h3>Enforce</h3>
+      </button>
+      <button class="step-btn" role="tab" id="tab-3" aria-controls="stagePanel" aria-selected="false" data-step="3" tabindex="-1">
+        <div class="n">04 / OBSERVE</div><h3>Observe</h3>
+      </button>
+    </div>
+
+    <div class="step-panel" id="stagePanel" role="tabpanel" aria-labelledby="tab-0">
+      <div class="panel-card fade" id="stageCopy">
+        <h3 id="stageTitle">Capture every hop, not just the prompt.</h3>
+        <p id="stageBody">RedVector records prompts, retrieved documents, tool arguments and responses, and agent-to-agent messages with identity and session context attached.</p>
+        <ul id="stageList"></ul>
+      </div>
+      <div class="telemetry fade" id="stageTelemetry" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SOLUTIONS / PRODUCTS ============ -->
+<section class="section" id="solutions">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Runtime product suite</p>
+      <h2>Deploy the control you need. Expand when you are ready.</h2>
+      <p>Each module runs on the same policy engine and telemetry schema. Start with enforcement, then add identity, observability and continuous testing.</p>
+    </div>
+
+    <div class="products">
+      <article class="product primary">
+        <span class="tag">Inline · Enforce</span>
+        <h3>RedVector Guard</h3>
+        <p>Inline firewall for prompts, documents, tool responses and MCP calls. Blocks injection, jailbreaks and poisoned results before execution.</p>
+        <div class="plane"><span>Plane <b>Data</b></span><span>Maps to <b>LLM01 · ASI01</b></span></div>
+      </article>
+      <article class="product">
+        <span class="tag">Identity · Access</span>
+        <h3>RedVector Gate</h3>
+        <p>Identity-aware AI gateway. Enforces least privilege, issues short-lived agent credentials and records delegation across models, MCP and APIs.</p>
+        <div class="plane"><span>Plane <b>Control</b></span><span>Maps to <b>NIST AI RMF · GOVERN</b></span></div>
+      </article>
+      <article class="product">
+        <span class="tag">Observe · Audit</span>
+        <h3>RedVector Trace</h3>
+        <p>Multi-turn session reconstruction and delegation lineage, streamed to your SIEM with the fields your auditors ask for.</p>
+        <div class="plane"><span>Plane <b>Telemetry</b></span><span>Export <b>SIEM · OTel</b></span></div>
+      </article>
+      <article class="product">
+        <span class="tag">Validate · Test</span>
+        <h3>RedVector Strike</h3>
+        <p>Continuous adversarial testing of agents and tool chains. Probes slow escalation and multi-step attack paths, with findings mapped to MITRE ATLAS.</p>
+        <div class="plane"><span>Plane <b>Assurance</b></span><span>Maps to <b>MITRE ATLAS</b></span></div>
+      </article>
+      <article class="product">
+        <span class="tag">Secrets · Memory</span>
+        <h3>RedVector Vault</h3>
+        <p>Brokers credentials for agent tool access, so models never hold raw secrets. Keeps agent memory and retrieval stores inside your residency boundary.</p>
+        <div class="plane"><span>Plane <b>Data</b></span><span>Residency <b>Split-plane</b></span></div>
+      </article>
+    </div>
+
+    <div class="compare" role="region" aria-label="Module comparison" tabindex="0">
+      <table>
+        <thead>
+          <tr><th>Capability</th><th>Guard</th><th>Gate</th><th>Trace</th><th>Strike</th><th>Vault</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Inline prompt and tool-response inspection</td><td class="yes">&#9679;</td><td class="no">&mdash;</td><td class="no">&mdash;</td><td class="no">&mdash;</td><td class="no">&mdash;</td></tr>
+          <tr><td>Short-lived agent identity and least privilege</td><td class="no">&mdash;</td><td class="yes">&#9679;</td><td class="no">&mdash;</td><td class="no">&mdash;</td><td class="yes">&#9679;</td></tr>
+          <tr><td>Stateful, multi-turn context tracking</td><td class="yes">&#9679;</td><td class="no">&mdash;</td><td class="yes">&#9679;</td><td class="yes">&#9679;</td><td class="no">&mdash;</td></tr>
+          <tr><td>Behavioral detection of slow probing</td><td class="yes">&#9679;</td><td class="no">&mdash;</td><td class="yes">&#9679;</td><td class="yes">&#9679;</td><td class="no">&mdash;</td></tr>
+          <tr><td>Delegation trail and SIEM export</td><td class="no">&mdash;</td><td class="yes">&#9679;</td><td class="yes">&#9679;</td><td class="no">&mdash;</td><td class="yes">&#9679;</td></tr>
+          <tr><td>Air-gapped deployment</td><td class="yes">&#9679;</td><td class="yes">&#9679;</td><td class="yes">&#9679;</td><td class="yes">&#9679;</td><td class="yes">&#9679;</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="caps" style="margin-top:72px">
+      <div class="cap">
+        <span class="idx">LAYER 01</span>
+        <h3>Stateful</h3>
+        <p>Tracks intent across turns and tool hops, so a payload split over five messages is still evaluated as one attack.</p>
+        <div class="cap-layers"><div><b>Scope</b> session · task · memory</div></div>
+      </div>
+      <div class="cap">
+        <span class="idx">LAYER 02</span>
+        <h3>Contextual</h3>
+        <p>Scores each action against identity, delegation chain and MCP and A2A protocol metadata, not the text alone.</p>
+        <div class="cap-layers"><div><b>Signals</b> principal · tool scope · protocol</div></div>
+      </div>
+      <div class="cap">
+        <span class="idx">LAYER 03</span>
+        <h3>Behavioral</h3>
+        <p>Baselines normal agent behavior and flags slow probing and privilege escalation that no single request reveals.</p>
+        <div class="cap-layers"><div><b>Window</b> hours · days · drift</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OFFENSIVE AI SERVICES ============ -->
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Offensive AI Services</p>
+      <h2>Human-led AI penetration testing. Machine speed, researcher judgment.</h2>
+      <p>Our consultants attack your AI systems the way a determined adversary would, then prove every finding with a reproducible path your engineers can act on.</p>
+    </div>
+
+    <div class="svc-principle">
+      <div>
+        <b>Manual, expert-led validation</b>
+        <p>Security researchers verify every AI-generated finding before it reaches your report. Unconfirmed output is discarded, so your backlog carries no false positives.</p>
+      </div>
+    </div>
+
+    <div class="svc-grid">
+      <article class="svc-card">
+        <span class="idx">01 · LLM APPLICATIONS</span>
+        <h3>Prompt, context and output abuse</h3>
+        <p>Injection, jailbreak, system prompt extraction and unsafe output handling across chat, copilots and embedded assistants.</p>
+        <div class="coverage"><span>OWASP LLM01</span><span>LLM02</span><span>LLM07</span></div>
+      </article>
+      <article class="svc-card">
+        <span class="idx">02 · RAG PIPELINES</span>
+        <h3>Retrieval and data poisoning</h3>
+        <p>Tests ingestion, embedding stores and retrieved context for poisoned documents, cross-tenant leakage and access control gaps.</p>
+        <div class="coverage"><span>LLM04</span><span>LLM08</span><span>ATLAS AML.T0051</span></div>
+      </article>
+      <article class="svc-card">
+        <span class="idx">03 · AUTONOMOUS AGENTS</span>
+        <h3>Agency, delegation and escalation</h3>
+        <p>Multi-step attack chains across tools and agent-to-agent calls, including privilege escalation and unintended autonomous actions.</p>
+        <div class="coverage"><span>ASI01</span><span>Excessive agency</span><span>Delegation abuse</span></div>
+      </article>
+      <article class="svc-card">
+        <span class="idx">04 · AI APIs</span>
+        <h3>REST, GraphQL and MCP</h3>
+        <p>Authentication, authorization, rate limits and tool-scope boundaries across model endpoints and MCP servers.</p>
+        <div class="coverage"><span>REST</span><span>GraphQL</span><span>MCP</span></div>
+      </article>
+      <article class="svc-card">
+        <span class="idx">05 · SOURCE CODE</span>
+        <h3>AI-assisted code review</h3>
+        <p>Reviews agent frameworks, prompt templates and tool integrations for insecure patterns, with AI assistance and researcher sign-off.</p>
+        <div class="coverage"><span>Agent frameworks</span><span>Prompt templates</span><span>Tool wiring</span></div>
+      </article>
+      <article class="svc-card">
+        <span class="idx">COVERAGE SUMMARY</span>
+        <h3>One engagement, the whole AI estate</h3>
+        <p>Scope a single application or your full agent fleet. Findings are normalized across every surface so leadership sees one risk picture.</p>
+        <div class="coverage"><span>Apps</span><span>RAG</span><span>Agents</span><span>APIs</span><span>Code</span></div>
+      </article>
+    </div>
+
+    <div class="deliv-wrap">
+      <article class="svc-card">
+        <span class="idx">FOR LEADERSHIP</span>
+        <h3>Executive risk dashboard</h3>
+        <p>Severity, exploitability and business impact on one page, with trend lines across retests for the board and audit committee.</p>
+        <div class="dash" aria-label="Example severity summary">
+          <div class="row"><span>Critical</span><div class="bar"><i style="width:12%"></i></div><span class="score">1</span></div>
+          <div class="row"><span>High</span><div class="bar"><i style="width:34%"></i></div><span class="score">3</span></div>
+          <div class="row"><span>Medium</span><div class="bar"><i class="m" style="width:58%"></i></div><span class="score">5</span></div>
+          <div class="row"><span>Low</span><div class="bar"><i class="l" style="width:40%"></i></div><span class="score">4</span></div>
+        </div>
+      </article>
+      <article class="svc-card">
+        <span class="idx">FOR ENGINEERING</span>
+        <h3>Evidence-oriented remediation pack</h3>
+        <p>Each finding ships with a reproducible attack path, the exact request or payload, affected components and a fix written for your backlog.</p>
+        <pre class="repro" aria-label="Example reproducible attack path"><span class="k">finding</span>   AI-014 · indirect injection via RAG
+<span class="k">step 1</span>    upload doc to shared KB (tenant B)
+<span class="k">step 2</span>    agent retrieves doc in tenant A session
+<span class="k">step 3</span>    tool call <span class="bad">crm.export</span> executes without gate
+<span class="k">fix</span>       enforce tenant scope on retrieval; gate export</pre>
+      </article>
+    </div>
+
+    <div class="timeline" aria-label="Engagement lifecycle">
+      <div class="tl-step">
+        <div class="tl-dot">01</div>
+        <div class="n">PHASE ONE</div>
+        <h4>Scope &amp; Rules of Engagement</h4>
+        <p>Define targets, data handling, test windows and escalation contacts. Written authorization before any testing begins.</p>
+      </div>
+      <div class="tl-step">
+        <div class="tl-dot">02</div>
+        <div class="n">PHASE TWO</div>
+        <h4>AI-Accelerated Manual Testing</h4>
+        <p>AI tooling expands coverage and speed. Researchers direct every attack path and validate each result by hand.</p>
+      </div>
+      <div class="tl-step">
+        <div class="tl-dot">03</div>
+        <div class="n">PHASE THREE</div>
+        <h4>Evidence &amp; Remediation Backlog</h4>
+        <p>Reproducible paths, severity scoring and fix guidance delivered as tickets your engineers can act on immediately.</p>
+      </div>
+      <div class="tl-step">
+        <div class="tl-dot">04</div>
+        <div class="n">PHASE FOUR</div>
+        <h4>Retest &amp; Closure Verification</h4>
+        <p>We retest each fix and document closure, so the finding is closed on evidence rather than on a status change.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ARCHITECTURE / METRICS ============ -->
+<section class="section" id="architecture">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Enterprise performance</p>
+      <h2>Built for the inline path, not the post-incident report.</h2>
+      <p>Guardrails that add seconds to every agent turn get switched off. RedVector is engineered to stay out of the latency budget.</p>
+    </div>
+    <div class="metrics">
+      <div class="metric">
+        <div class="val">&lt;100<span>ms</span></div>
+        <div class="lbl">p95 inline latency</div>
+        <div class="sub">per decision, in path</div>
+      </div>
+      <div class="metric">
+        <div class="val">20K<span>+</span></div>
+        <div class="lbl">requests per second, per node</div>
+        <div class="sub">horizontal scale-out</div>
+      </div>
+      <div class="metric">
+        <div class="val">99<span>%</span></div>
+        <div class="lbl">multilingual detection accuracy</div>
+        <div class="sub">evaluated across supported languages</div>
+      </div>
+      <div class="metric">
+        <div class="val">100<span>%</span></div>
+        <div class="lbl">split-plane data sovereignty</div>
+        <div class="sub">payloads never leave your data plane</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DEPLOYMENT ============ -->
+<section class="section" id="deployment">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Deployment matrix</p>
+      <h2>Control plane where you want it. Data plane where your auditors require it.</h2>
+      <p>Choose the model that matches your data classification, regulatory boundary and change-control process.</p>
+    </div>
+    <div class="deploy">
+      <article class="deploy-card">
+        <span class="badge">FULLY MANAGED</span>
+        <h3>SaaS</h3>
+        <ul>
+          <li>Managed policy engine and updates</li>
+          <li>Global edge inline enforcement</li>
+          <li>SOC 2 controls inherited by your program</li>
+          <li>Fastest path to first enforced agent</li>
+        </ul>
+        <div class="arch">Control: RedVector cloud · Data: RedVector cloud</div>
+      </article>
+      <article class="deploy-card featured">
+        <span class="badge">RECOMMENDED · REGULATED</span>
+        <h3>Hybrid Cloud</h3>
+        <ul>
+          <li>SaaS control plane for policy and telemetry</li>
+          <li>Enforcement runs in your private VPC</li>
+          <li>Prompts and payloads never leave your boundary</li>
+          <li>Central policy, local data sovereignty</li>
+        </ul>
+        <div class="arch">Control: RedVector SaaS · Data: your VPC</div>
+      </article>
+      <article class="deploy-card">
+        <span class="badge">CLASSIFIED · AIR-GAPPED</span>
+        <h3>Air-Gapped On-Premises</h3>
+        <ul>
+          <li>Kubernetes with Helm, fully disconnected</li>
+          <li>Offline policy bundles and signed updates</li>
+          <li>No outbound telemetry or licensing calls</li>
+          <li>Built for defense and government enclaves</li>
+        </ul>
+        <div class="arch">Control: your cluster · Data: your cluster</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GOVERNANCE ============ -->
+<section class="section" id="resources">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Governance &amp; compliance alignment</p>
+      <h2>Mapped to the frameworks your board and regulators already use.</h2>
+      <p>Controls, detections and audit evidence are tagged to the reference standards below, so your risk register and control library stay in one language.</p>
+    </div>
+    <div class="gov">
+      <div class="gov-item"><span class="code">OWASP</span><h4>Top 10 for LLM &amp; Agentic Apps</h4><p>Detections mapped to prompt injection, excessive agency and poisoned tool output.</p></div>
+      <div class="gov-item"><span class="code">MITRE ATLAS</span><h4>Adversary techniques</h4><p>Strike findings and detections tagged to ATLAS tactics for threat-informed defense.</p></div>
+      <div class="gov-item"><span class="code">NIST AI RMF</span><h4>GOVERN · MAP · MEASURE · MANAGE</h4><p>Policy, evidence and metrics aligned to each RMF function for risk reviews.</p></div>
+      <div class="gov-item"><span class="code">ISO/IEC 42001</span><h4>AI management system</h4><p>Audit trails and control records to support AIMS certification programs.</p></div>
+      <div class="gov-item"><span class="code">EU AI ACT</span><h4>Readiness</h4><p>Logging, traceability and human oversight evidence for high-risk system obligations.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CISO CTA ============ -->
+<section class="cta" id="demo">
+  <div class="wrap">
+    <p class="eyebrow">For the CISO</p>
+    <h2>Stop watching agent traffic. <span>Start enforcing on it.</span></h2>
+    <p>See RedVector enforce policy on your own agent workloads in a 30-minute technical session with our security architects. Bring your tool inventory and your MCP servers.</p>
+    <div class="hero-actions">
+      <a class="btn btn-red" href="mailto:sales@redvector.example?subject=RedVector%20Demo%20Request">Book a Demo</a>
+      <a class="btn btn-ghost" href="#services">Scope an AI Pentest</a>
+    </div>
+    <p class="cta-note">SOC 2 Type II in progress · Air-gapped evaluation available · Under NDA on request</p>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="logo" href="#top">
+          <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
+            <rect x="1" y="1" width="30" height="30" rx="7" fill="#111115" stroke="#26262C"/>
+            <path d="M7 22 L14 10 L18 17 L21 13 L25 22" fill="none" stroke="#BE123C" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+            <rect x="6" y="24.5" width="20" height="1.8" fill="#BE123C"/>
+          </svg>
+          <span>REDVECTOR<span style="color:#BE123C">.</span>SEC</span>
+        </a>
+        <p>Runtime security and identity enforcement for AI agents, plus human-led offensive testing of AI systems.</p>
+        <p style="font-family:var(--mono);font-size:12px;color:var(--mute);margin-top:12px">Part of <a href="https://ebizmatrix.biz/" style="color:var(--white)">EBIZMATRIX</a></p>
+      </div>
+      <div>
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="#platform">Pipeline</a></li>
+          <li><a href="#solutions">RedVector Guard</a></li>
+          <li><a href="#solutions">RedVector Gate</a></li>
+          <li><a href="#solutions">RedVector Trace</a></li>
+          <li><a href="#solutions">RedVector Strike</a></li>
+          <li><a href="#solutions">RedVector Vault</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Offensive AI</h4>
+        <ul>
+          <li><a href="#services">LLM applications</a></li>
+          <li><a href="#services">RAG pipelines</a></li>
+          <li><a href="#services">Autonomous agents</a></li>
+          <li><a href="#services">AI APIs &amp; MCP</a></li>
+          <li><a href="#services">Engagement lifecycle</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Architecture</h4>
+        <ul>
+          <li><a href="#architecture">Performance</a></li>
+          <li><a href="#deployment">Deployment matrix</a></li>
+          <li><a href="#resources">Compliance mapping</a></li>
+          <li><a href="#architecture">Integrations (SIEM, IAM)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#resources">Resources</a></li>
+          <li><a href="#demo">Book a Demo</a></li>
+          <li><a href="#resources">Security &amp; trust</a></li>
+          <li><a href="#resources">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>&copy; 2026 RedVector Security, Inc. All rights reserved.</span>
+      <span>Privacy · Terms · Responsible disclosure · Subprocessors</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const menuBtn = document.getElementById('menuBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+menuBtn.addEventListener('click', () => {
+  const open = mobileMenu.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded', String(open));
+});
+mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  mobileMenu.classList.remove('open');
+  menuBtn.setAttribute('aria-expanded', 'false');
+}));
+
+const stages = [
+  {
+    title: 'Capture every hop, not just the prompt.',
+    body: 'RedVector records prompts, retrieved documents, tool arguments and responses, and agent-to-agent messages, with identity and session context attached to each event.',
+    list: ['Prompts, RAG chunks, tool I/O and A2A messages', 'Principal, delegation chain and session ID on every event', 'Payloads stay in your data plane under split-plane design'],
+    telemetry: `<span class="k">event</span>   tool.response
+<span class="k">session</span> 7f3a-91c2
+<span class="k">principal</span> svc-claims-agent
+<span class="k">delegated</span> user:jdoe → agent:planner → mcp:crm
+<span class="k">payload</span>  <span class="v">4.2 KB · captured · in-VPC</span>`
+  },
+  {
+    title: 'Detect threats in context, across turns.',
+    body: 'Three layers evaluate each action: stateful intent tracking, contextual identity and protocol metadata, and behavioral baselines that catch slow probing over time.',
+    list: ['Stateful: multi-turn and multi-hop intent tracking', 'Contextual: identity, scope and MCP / A2A metadata', 'Behavioral: drift and escalation detection across days'],
+    telemetry: `<span class="k">rule</span>     injection.indirect.tool_response
+<span class="k">layer</span>    <span class="v">stateful + contextual</span>
+<span class="k">verdict</span>  <span class="bad">MALICIOUS · 0.97</span>
+<span class="k">pattern</span>  instruction smuggled in retrieved doc #14
+<span class="k">latency</span>  <span class="ok">38 ms p95 · in path</span>`
+  },
+  {
+    title: 'Enforce a decision inline, before execution.',
+    body: 'Policy decisions run in the request path. Allow, redact, step-up authorize or block, with a short-lived credential scoped to the single action that was approved.',
+    list: ['Allow, redact, step-up, or block per action', 'Short-lived, least-privilege agent credentials', 'Fail-closed defaults for high-risk tool scopes'],
+    telemetry: `<span class="k">action</span>   crm.export_contacts
+<span class="k">policy</span>   finance-tier2 / no-bulk-export
+<span class="k">decision</span> <span class="bad">BLOCK</span>  · token not issued
+<span class="k">scope</span>    crm:read:own-accounts (ttl 90s)
+<span class="k">audit</span>    <span class="ok">written · sig ok</span>`
+  },
+  {
+    title: 'Observe, prove and tune continuously.',
+    body: 'Every decision becomes an audit record and a SIEM event. Strike replays adversarial cases against your policies, so detections improve on evidence rather than guesswork.',
+    list: ['Delegation trails and decision logs to SIEM (CEF, JSON, OTel)', 'Strike regression suites mapped to OWASP and ATLAS', 'Evidence packs for NIST AI RMF and ISO 42001 reviews'],
+    telemetry: `<span class="k">export</span>  splunk · sentinel · chronicle
+<span class="k">events</span>  <span class="v">12,408 / 5 min</span>
+<span class="k">strike</span>  regression suite <span class="ok">248 / 248 pass</span>
+<span class="k">map</span>     OWASP LLM01 · ATLAS AML.T0051
+<span class="k">drift</span>   <span class="ok">no anomalies flagged</span>`
+  }
+];
+
+const tabs = [...document.querySelectorAll('.step-btn')];
+const title = document.getElementById('stageTitle');
+const body = document.getElementById('stageBody');
+const list = document.getElementById('stageList');
+const telemetry = document.getElementById('stageTelemetry');
+const panel = document.getElementById('stagePanel');
+const copyCard = document.getElementById('stageCopy');
+
+function setStage(i, focus) {
+  const s = stages[i];
+  tabs.forEach((t, idx) => {
+    const on = idx === i;
+    t.setAttribute('aria-selected', String(on));
+    t.tabIndex = on ? 0 : -1;
+  });
+  panel.setAttribute('aria-labelledby', tabs[i].id);
+  title.textContent = s.title;
+  body.textContent = s.body;
+  list.innerHTML = s.list.map(x => `<li>${x}</li>`).join('');
+  telemetry.innerHTML = s.telemetry;
+  [copyCard, telemetry].forEach(el => { el.classList.remove('fade'); void el.offsetWidth; el.classList.add('fade'); });
+  if (focus) tabs[i].focus();
+}
+
+tabs.forEach((t, i) => {
+  t.addEventListener('click', () => setStage(i));
+  t.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); setStage((i + 1) % tabs.length, true); }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); setStage((i - 1 + tabs.length) % tabs.length, true); }
+  });
+});
+setStage(0);
+</script>
+</body>
+</html>
