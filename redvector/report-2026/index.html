@@ -183,6 +183,18 @@ button{font:inherit}
 .pill.md{color:#FCD34D;border-color:rgba(252,211,77,.4)}
 .pill.lo{color:var(--green);border-color:rgba(34,197,94,.4)}
 
+/* Threat actors */
+.actors{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.actor{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px 24px;position:relative;overflow:hidden;transition:border-color .3s,transform .3s}
+.actor:hover{border-color:#3C3C46;transform:translateY(-4px)}
+.actor .emb{width:88px;height:88px;border-radius:18px;background:var(--bg-2);border:1px solid var(--border-2);display:grid;place-items:center;margin-bottom:20px}
+.actor .emb svg{width:56px;height:56px}
+.actor .type{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--red-soft)}
+.actor h3{font-size:20px;margin:8px 0 10px}
+.actor p{font-size:14px}
+.actor dl{margin:18px 0 0;display:grid;gap:8px;font-size:13px}
+.actor dt{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.actor dd{margin:2px 0 0;color:#D1D5DB}
 /* Controls */
 .controls{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .control{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:30px;position:relative;overflow:hidden}
@@ -284,6 +296,7 @@ footer{border-top:1px solid var(--border);padding:64px 0 34px;background:#050507
       <li><a href="#vectors">Vectors</a></li>
       <li><a href="#sectors">Sectors</a></li>
       <li><a href="#chain">Attack chain</a></li>
+      <li><a href="#actors">Actors</a></li>
       <li><a href="#controls">Controls</a></li>
       <li><a href="#get">Get the report</a></li>
     </ul>
@@ -466,6 +479,48 @@ footer{border-top:1px solid var(--border);padding:64px 0 34px;background:#050507
         <div class="step"><div class="node">04</div><h4>Exfiltration</h4><p>Data leaves through a permitted but misused channel.</p></div>
         <div class="step"><div class="node">05</div><h4>Persistence</h4><p>Poisoned memory keeps the attack alive in later sessions.</p></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- THREAT ACTORS -->
+<section class="section" id="actors">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Threat actors</p>
+      <h2>Who is targeting agents.</h2>
+      <p>Four illustrative actor types, described by motive and method rather than by named group. Each emblem is an original RedVector design.</p>
+      <span class="notice" style="margin-top:18px">Illustrative profiles · replace with sourced actor research before publishing</span>
+    </div>
+    <div class="actors">
+      <article class="actor reveal">
+        <div class="emb" aria-hidden="true"><svg viewBox="0 0 56 56" fill="none" stroke="#E11D48" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="28" cy="28" r="20"/><path d="M28 8v40M8 28h40M14 14l28 28M42 14L14 42" opacity=".5"/><circle cx="28" cy="28" r="5" fill="#E11D48"/></svg></div>
+        <span class="type">Financially motivated</span>
+        <h3>Extortion crew</h3>
+        <p>Steals data from agent tooling and threatens release unless paid.</p>
+        <dl><dt>Typical entry</dt><dd>Poisoned ticket or document</dd><dt>Main target</dt><dd>Export and payment tools</dd></dl>
+      </article>
+      <article class="actor reveal d1">
+        <div class="emb" aria-hidden="true"><svg viewBox="0 0 56 56" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M28 6 L48 16 V30 C48 42 38 49 28 52 C18 49 8 42 8 30 V16 Z"/><path d="M20 28 L26 34 L37 22"/></svg></div>
+        <span class="type">Espionage</span>
+        <h3>State-linked operator</h3>
+        <p>Quietly reads model outputs and internal knowledge bases over long periods.</p>
+        <dl><dt>Typical entry</dt><dd>Long-lived credentials</dd><dt>Main target</dt><dd>Retrieval stores and memory</dd></dl>
+      </article>
+      <article class="actor reveal d2">
+        <div class="emb" aria-hidden="true"><svg viewBox="0 0 56 56" fill="none" stroke="#FB7185" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="10" width="36" height="36" rx="6" transform="rotate(45 28 28)"/><path d="M22 34 L28 20 L34 34 M24 29 H32"/></svg></div>
+        <span class="type">Ideological</span>
+        <h3>Hacktivist group</h3>
+        <p>Defaces or disrupts public agents to make a political point.</p>
+        <dl><dt>Typical entry</dt><dd>Exposed public endpoints</dd><dt>Main target</dt><dd>Customer-facing agents</dd></dl>
+      </article>
+      <article class="actor reveal d3">
+        <div class="emb" aria-hidden="true"><svg viewBox="0 0 56 56" fill="none" stroke="#22C55E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="28" cy="20" r="8"/><path d="M14 46 C14 36 42 36 42 46"/><path d="M38 12 L44 18 M44 12 L38 18" stroke="#FB7185"/></svg></div>
+        <span class="type">Insider</span>
+        <h3>Trusted user</h3>
+        <p>Has legitimate access and uses agents to reach data beyond their role.</p>
+        <dl><dt>Typical entry</dt><dd>Valid account</dd><dt>Main target</dt><dd>Over-scoped permissions</dd></dl>
+      </article>
     </div>
   </div>
 </section>
