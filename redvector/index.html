@@ -298,6 +298,34 @@ footer{border-top:1px solid var(--border);padding:72px 0 36px;background:#050507
 .sidenav-top:hover{border-color:var(--red-hi);color:var(--white)}
 @media (max-width:1180px){.sidenav{display:none}}
 @media (prefers-reduced-motion:reduce){.sidenav,.sidenav a,.sidenav-fill{transition:none}.sidenav-cta a .dot{animation:none}}
+/* ============ RICH TOP NAVIGATION ============ */
+.nav{transition:background .4s ease,box-shadow .4s ease,border-color .4s ease;border-bottom-color:transparent}
+.nav-inner{transition:height .4s cubic-bezier(.2,.8,.2,1)}
+.nav.scrolled{background:rgba(7,7,9,.92);border-bottom-color:rgba(255,255,255,.06);box-shadow:0 14px 40px -18px rgba(0,0,0,.9)}
+.nav.scrolled .nav-inner{height:60px}
+.nav-progress{position:absolute;left:0;bottom:-1px;height:2px;width:100%;overflow:hidden;pointer-events:none}
+.nav-progress i{display:block;height:100%;width:100%;background:linear-gradient(90deg,transparent,#BE123C 30%,#FB7185 60%,transparent);transform:scaleX(0);transform-origin:left;box-shadow:0 0 12px rgba(225,29,72,.7)}
+.nav-links{position:relative;gap:6px;align-items:center;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:999px;padding:5px}
+.nav-links li{position:relative}
+.nav-links a{position:relative;display:block;padding:8px 14px;border-radius:999px;font-size:13.5px;letter-spacing:.01em;color:var(--slate);z-index:1;transition:color .3s ease}
+.nav-links a::before{content:"";position:absolute;inset:0;border-radius:999px;background:radial-gradient(120% 140% at 50% 0%,rgba(190,18,60,.28),rgba(190,18,60,.04) 70%);opacity:0;transform:scale(.85);transition:opacity .3s ease,transform .45s cubic-bezier(.2,.8,.2,1);z-index:-1}
+.nav-links a::after{content:"";position:absolute;left:50%;bottom:3px;width:0;height:2px;border-radius:2px;background:linear-gradient(90deg,#BE123C,#FB7185);box-shadow:0 0 10px rgba(225,29,72,.8);transform:translateX(-50%);transition:width .4s cubic-bezier(.2,.8,.2,1)}
+.nav-links a:hover{color:var(--white)}
+.nav-links a:hover::before{opacity:1;transform:scale(1)}
+.nav-links a:hover::after{width:14px}
+.nav-links a.on{color:var(--white)}
+.nav-links a.on::before{opacity:1;transform:scale(1)}
+.nav-links a.on::after{width:22px}
+.nav-links a.on{text-shadow:0 0 18px rgba(225,29,72,.45)}
+.nav-links a[href="report-2026/"]{color:#FCA5A5;padding-right:12px}
+.nav-links a[href="report-2026/"]::before{opacity:.55;transform:scale(1)}
+.nav-links a[href="report-2026/"] .new{display:inline-block;margin-left:7px;padding:2px 7px;border-radius:999px;font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--white);background:var(--red);box-shadow:0 0 12px rgba(190,18,60,.6);vertical-align:middle;animation:navPulse 2.4s infinite}
+@keyframes navPulse{0%,100%{box-shadow:0 0 0 0 rgba(225,29,72,.55),0 0 12px rgba(190,18,60,.6)}70%{box-shadow:0 0 0 7px rgba(225,29,72,0),0 0 12px rgba(190,18,60,.6)}}
+.nav-cta .btn-red{position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.nav-cta .btn-red::after{content:"";position:absolute;top:0;left:-70%;width:50%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:navShine 4.5s infinite}
+.nav-cta .btn-red:hover{transform:translateY(-1px);box-shadow:0 0 28px -4px rgba(190,18,60,.7)}
+@keyframes navShine{0%,60%{left:-70%}100%{left:130%}}
+@media (prefers-reduced-motion:reduce){.nav-links a[href="report-2026/"] .new,.nav-cta .btn-red::after{animation:none}}
 </style>
 </head>
 <body>
@@ -321,7 +349,7 @@ footer{border-top:1px solid var(--border);padding:72px 0 36px;background:#050507
         <li><a href="#practice">COE Practice</a></li>
         <li><a href="#pentest">Pen Testing</a></li>
         <li><a href="#architecture">Architecture</a></li>
-        <li><a href="report-2026/">Threat Report</a></li>
+        <li><a href="report-2026/">Threat Report<span class="new">NEW</span></a></li>
       </ul>
     </nav>
     <div class="nav-cta">
@@ -331,6 +359,7 @@ footer{border-top:1px solid var(--border);padding:72px 0 36px;background:#050507
       </button>
     </div>
   </div>
+  <div class="nav-progress" aria-hidden="true"><i id="navBar"></i></div>
   <div class="mobile-menu" id="mobileMenu">
     <a href="#platform">Platform</a>
     <a href="#solutions">Solutions</a>
@@ -1021,6 +1050,29 @@ setStage(0);
     });
   });
   onScroll();
+})();
+</script>
+<script>
+(function(){
+  var nav=document.getElementById('top'); if(!nav) return;
+  var bar=document.getElementById('navBar');
+  var links=[].slice.call(nav.querySelectorAll('.nav-links a[href^="#"]'));
+  var secs=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+  var ticking=false;
+  function update(){
+    var y=window.scrollY||document.documentElement.scrollTop;
+    nav.classList.toggle('scrolled', y>24);
+    var max=document.documentElement.scrollHeight-window.innerHeight;
+    bar.style.transform='scaleX('+(max>0?Math.min(y/max,1):0)+')';
+    var mark=window.innerHeight*0.35, idx=-1;
+    secs.forEach(function(s,k){ if(s && s.getBoundingClientRect().top<mark) idx=k; });
+    links.forEach(function(a,k){ a.classList.toggle('on', k===idx); });
+  }
+  window.addEventListener('scroll',function(){
+    if(!ticking){ ticking=true; requestAnimationFrame(function(){ update(); ticking=false; }); }
+  },{passive:true});
+  window.addEventListener('resize',update);
+  update();
 })();
 </script>
 </body>
