@@ -415,6 +415,18 @@ footer{border-top:1px solid var(--border);padding:72px 0 36px;background:#050507
 .coe-op .arrow i{display:block;font-style:normal;font-size:10px;color:var(--mute);letter-spacing:.1em;margin-top:4px}
 .coe-op .box.hot{border-color:rgba(190,18,60,.6);box-shadow:0 0 30px -10px rgba(190,18,60,.5)}
 @media (max-width:1080px){.coe-track{grid-template-columns:1fr 1fr;row-gap:28px}.coe-track::before,.coe-track .fillline{display:none}.coe-op{grid-template-columns:1fr}.coe-op .arrow{transform:rotate(90deg)}}
+/* ============ TOP NAV LAYOUT FIX ============ */
+.nav-inner{gap:14px}
+.logo{flex-shrink:0;white-space:nowrap}
+.nav-links{flex-wrap:nowrap;white-space:nowrap;min-width:0;gap:2px;padding:4px}
+.nav-links li{flex-shrink:0}
+.nav-links a{padding:8px 10px;font-size:13px;line-height:1.2}
+.nav-links a[href="report-2026/"]{padding-right:10px}
+.nav-links a[href="report-2026/"] .new{margin-left:5px;padding:2px 6px;font-size:8.5px}
+.nav-cta{flex-shrink:0;gap:12px}
+.nav-cta .btn-red{white-space:nowrap}
+@media (max-width:1360px){.nav-links .nav-opt{display:none}}
+@media (max-width:1180px){.nav-links{display:none}}
 </style>
 </head>
 <body>
@@ -438,7 +450,7 @@ footer{border-top:1px solid var(--border);padding:72px 0 36px;background:#050507
         <li><a href="#practice">Ethical Hacking</a></li>
         <li><a href="#coe">COE Practice</a></li>
         <li><a href="#pentest">Pen Testing</a></li>
-        <li><a href="#architecture">Architecture</a></li>
+        <li class="nav-opt"><a href="#architecture">Architecture</a></li>
         <li><a href="report-2026/">Threat Report<span class="new">NEW</span></a></li>
       </ul>
     </nav>
