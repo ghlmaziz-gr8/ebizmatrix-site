@@ -449,6 +449,87 @@ section[data-band="diagonal"] .eyebrow{color:#FFD5DC}
 section[data-band="dark"]{background:#070709}
 section#demo[data-band="red"]{border-top:none}
 @media (max-width:1080px){section[data-band="mix"]{background:linear-gradient(180deg,#9B0F18 0%,#9B0F18 40%,#0B0B0E 40.2%,#0B0B0E 100%)}section[data-band="diagonal"]{background:linear-gradient(180deg,#0B0B0E 0%,#0B0B0E 60%,#9B0F18 60.2%,#9B0F18 100%)}}
+/* ============ SERVICES MEGA MENU ============ */
+.mega-li{position:relative}
+.mega-trigger{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:8px 14px;border-radius:999px;font:inherit;font-size:13.5px;font-weight:500;color:var(--slate);cursor:pointer;position:relative;z-index:1;transition:color .3s}
+.mega-trigger svg{transition:transform .35s}
+.mega-trigger::before{content:"";position:absolute;inset:0;border-radius:999px;background:radial-gradient(120% 140% at 50% 0%,rgba(190,18,60,.28),rgba(190,18,60,.04) 70%);opacity:0;transform:scale(.85);transition:opacity .3s,transform .45s cubic-bezier(.2,.8,.2,1);z-index:-1}
+.mega-trigger:hover,.mega-trigger[aria-expanded="true"]{color:var(--white)}
+.mega-trigger:hover::before,.mega-trigger[aria-expanded="true"]::before{opacity:1;transform:scale(1)}
+.mega-trigger[aria-expanded="true"] svg{transform:rotate(180deg)}
+.mega{position:absolute;left:50%;top:100%;width:min(1160px,calc(100vw - 32px));transform:translate(-50%,10px);opacity:0;visibility:hidden;transition:opacity .3s ease,transform .45s cubic-bezier(.2,.8,.2,1),visibility .3s;z-index:80}
+.mega.open{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.mega-inner{display:grid;grid-template-columns:260px 1fr 260px;gap:0;background:rgba(10,10,13,.97);border:1px solid rgba(255,255,255,.08);border-radius:20px;box-shadow:0 40px 90px -30px rgba(0,0,0,.95),0 0 0 1px rgba(190,18,60,.12);overflow:hidden;backdrop-filter:blur(18px)}
+.mega-cats{list-style:none;margin:0;padding:18px 12px;border-right:1px solid rgba(255,255,255,.06);display:grid;gap:4px;align-content:start}
+.mega-cats button{width:100%;display:flex;align-items:center;gap:12px;background:transparent;border:1px solid transparent;border-radius:12px;padding:12px 14px;color:var(--slate);font:inherit;font-size:14.5px;font-weight:500;text-align:left;cursor:pointer;transition:background .25s,border-color .25s,color .25s,transform .3s}
+.mega-cats button .ico{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--bg-2);border:1px solid var(--border-2);flex:0 0 30px;transition:border-color .25s,background .25s}
+.mega-cats button .ico svg{width:16px;height:16px;stroke:#9CA3AF;transition:stroke .25s}
+.mega-cats button:hover,.mega-cats button[aria-selected="true"]{color:var(--white)}
+.mega-cats button[aria-selected="true"]{background:linear-gradient(90deg,rgba(190,18,60,.18),rgba(190,18,60,.04));border-color:rgba(190,18,60,.5);box-shadow:0 0 24px -8px rgba(190,18,60,.6);transform:translateX(3px)}
+.mega-cats button[aria-selected="true"] .ico{border-color:rgba(190,18,60,.6);background:rgba(190,18,60,.12)}
+.mega-cats button[aria-selected="true"] .ico svg{stroke:#FB7185}
+.mega-body{padding:34px 36px;min-height:360px;position:relative}
+.mb-eye{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--red-hi)}
+.mb-h{font-size:clamp(22px,2.4vw,30px);color:var(--white);margin:10px 0 0;letter-spacing:-.02em;line-height:1.15;max-width:520px}
+.mb-desc{font-size:14px;margin-top:10px;max-width:540px;color:var(--slate)}
+.mb-subs{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;margin-top:22px;list-style:none;padding:0}
+.mb-subs li{margin:0}
+.mb-subs a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 2px;border-bottom:1px solid rgba(255,255,255,.07);color:var(--slate);font-size:14.5px;transition:color .25s,padding .3s}
+.mb-subs a::after{content:"\2192";color:var(--red-hi);font-family:var(--mono);opacity:0;transform:translateX(-6px);transition:opacity .3s,transform .3s}
+.mb-subs a:hover{color:var(--white);padding-left:8px}
+.mb-subs a:hover::after{opacity:1;transform:none}
+.mb-explore{display:inline-flex;align-items:center;gap:10px;margin-top:26px;height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--border-2);background:rgba(190,18,60,.1);color:var(--white);font-size:14px;font-weight:600;text-decoration:none;transition:background .25s,box-shadow .25s,transform .25s}
+.mb-explore:hover{background:rgba(190,18,60,.25);box-shadow:0 0 26px -6px rgba(190,18,60,.7);transform:translateY(-1px)}
+.mega-card{padding:26px;border-left:1px solid rgba(255,255,255,.06);background:radial-gradient(100% 80% at 100% 0%,rgba(190,18,60,.16),transparent 60%),rgba(255,255,255,.015);display:flex;flex-direction:column}
+.mc-shot{height:130px;border-radius:14px;background:linear-gradient(160deg,#1A1A21,#0E0E12);border:1px solid var(--border-2);padding:18px;display:grid;gap:10px;align-content:center;position:relative;overflow:hidden}
+.mc-shot i{display:block;height:7px;border-radius:4px;background:#2A2A33;animation:mcIn 1.2s ease both}
+.mc-shot i:nth-child(1){width:70%;background:linear-gradient(90deg,#9F1239,#E11D48)}
+.mc-shot i:nth-child(2){width:90%;animation-delay:.15s}
+.mc-shot i:nth-child(3){width:55%;animation-delay:.3s}
+@keyframes mcIn{from{transform:scaleX(0);transform-origin:left}to{transform:scaleX(1)}}
+.mc-eye{display:block;margin-top:20px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--red-soft)}
+.mc-txt{font-size:14px;margin-top:10px;color:var(--slate)}
+.mc-link{margin-top:auto;padding-top:18px;color:var(--white);font-size:14px;font-weight:600}
+.mc-link:hover{color:var(--red-soft)}
+.mega-body.swap{animation:mbIn .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes mbIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (max-width:1180px){.mega{display:none}}
+
+/* detail overlay */
+.svc-detail{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:24px}
+.svc-detail[hidden]{display:none}
+.sd-backdrop{position:absolute;inset:0;background:rgba(3,3,5,.8);backdrop-filter:blur(8px);animation:fadeIn .35s ease both}
+.sd-panel{position:relative;width:min(1000px,100%);max-height:calc(100vh - 48px);overflow:auto;border-radius:24px;border:1px solid rgba(190,18,60,.35);background:radial-gradient(90% 70% at 100% 0%,rgba(190,18,60,.28),transparent 60%),linear-gradient(180deg,#111115,#070709);box-shadow:0 60px 140px -40px #000;padding:44px;animation:sdIn .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes sdIn{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
+.sd-close{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;border:1px solid var(--border-2);background:rgba(7,7,9,.8);color:var(--white);font-size:22px;line-height:1;cursor:pointer;transition:border-color .2s,transform .3s}
+.sd-close:hover{border-color:var(--red-hi);transform:rotate(90deg)}
+.sd-eye{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--red-hi)}
+.sd-title{font-size:clamp(28px,3.6vw,44px);color:var(--white);margin:12px 0 0;letter-spacing:-.03em;line-height:1.08;max-width:760px}
+.sd-lead{font-size:17px;margin-top:16px;max-width:720px}
+.sd-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:34px;position:relative}
+.sd-steps::before{content:"";position:absolute;left:12%;right:12%;top:19px;height:2px;background:var(--border);}
+.sd-steps .ln{position:absolute;left:12%;top:19px;height:2px;width:0;background:linear-gradient(90deg,#9F1239,#FB7185);box-shadow:0 0 12px rgba(225,29,72,.6);transition:width 1.6s cubic-bezier(.2,.7,.2,1)}
+.sd-steps.in .ln{width:76%}
+.sd-step{position:relative;text-align:center;padding:0 10px}
+.sd-step .nd{width:38px;height:38px;margin:0 auto;border-radius:50%;background:var(--bg);border:2px solid var(--red);display:grid;place-items:center;font-family:var(--mono);font-size:12px;color:var(--white);box-shadow:0 0 22px -6px rgba(225,29,72,.7)}
+.sd-step h4{font-size:15px;color:var(--white);margin:14px 0 4px}
+.sd-step p{font-size:12.5px;color:var(--mute)}
+.sd-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}
+.sd-card{background:rgba(255,255,255,.025);border:1px solid var(--border-2);border-radius:16px;padding:20px;transition:border-color .3s,transform .3s}
+.sd-card:hover{border-color:rgba(190,18,60,.6);transform:translateY(-3px)}
+.sd-card b{display:block;color:var(--white);font-size:15px}
+.sd-card span{display:block;font-size:13px;color:var(--mute);margin-top:6px}
+.sd-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.sd-subs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
+.sd-subs button{text-align:left;background:rgba(255,255,255,.025);border:1px solid var(--border-2);border-radius:14px;padding:16px 18px;color:var(--white);font:inherit;cursor:pointer;transition:border-color .25s,transform .25s,background .25s}
+.sd-subs button:hover{border-color:rgba(190,18,60,.6);background:rgba(190,18,60,.08);transform:translateY(-2px)}
+.sd-subs button b{display:block;font-size:15px}
+.sd-subs button span{display:block;font-size:13px;color:var(--mute);margin-top:4px}
+.sd-crumb{font-family:var(--mono);font-size:11px;color:var(--mute);letter-spacing:.08em;margin-bottom:6px;cursor:pointer}
+.sd-crumb:hover{color:var(--white)}
+@media (max-width:900px){.mega-inner{grid-template-columns:1fr}.mega-card{display:none}.sd-steps{grid-template-columns:1fr 1fr;row-gap:26px}.sd-steps::before,.sd-steps .ln{display:none}.sd-cards,.sd-subs{grid-template-columns:1fr}.sd-panel{padding:28px}}
+@media (prefers-reduced-motion:reduce){.sd-backdrop,.sd-panel,.mega-body.swap{animation:none}.sd-steps .ln{transition:none;width:76%}}
 </style>
   <link rel="canonical" href="https://ebizmatrix.biz/redvector/">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -480,7 +561,7 @@ section#demo[data-band="red"]{border-top:none}
     </a>
     <nav aria-label="Primary">
       <ul class="nav-links">
-        <li><a href="#platform">Platform</a></li>
+        <li class="mega-li"><button class="mega-trigger" type="button" id="megaBtn" aria-expanded="false" aria-controls="megaPanel" aria-haspopup="true">Services<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></li>
         <li><a href="#solutions">Solutions</a></li>
         <li><a href="#services">Offensive AI</a></li>
         <li><a href="#practice">Ethical Hacking</a></li>
@@ -497,9 +578,28 @@ section#demo[data-band="red"]{border-top:none}
       </button>
     </div>
   </div>
+  <div class="mega" id="megaPanel" role="region" aria-label="Services" aria-hidden="true">
+    <div class="mega-inner">
+      <ul class="mega-cats" role="tablist" aria-label="Service categories" id="megaCats"></ul>
+      <div class="mega-body" id="megaBody" aria-live="polite"></div>
+      <aside class="mega-card" aria-label="Sample deliverable">
+        <div class="mc-shot"><i></i><i></i><i></i></div>
+        <span class="mc-eye">SAMPLE DELIVERABLE</span>
+        <p class="mc-txt">See the level of detail you receive, from evidence to remediation steps.</p>
+        <a class="mc-link" href="#pentest">View how we report &rarr;</a>
+      </aside>
+    </div>
+  </div>
   <div class="nav-progress" aria-hidden="true"><i id="navBar"></i></div>
   <div class="mobile-menu" id="mobileMenu">
-    <a href="#platform">Platform</a>
+    <span class="m-label">Services</span>
+    <a href="#" data-open-cat="app">Application Pentesting</a>
+    <a href="#" data-open-cat="net">Network Pentesting</a>
+    <a href="#" data-open-cat="cloud">Cloud Pentesting</a>
+    <a href="#" data-open-cat="paas">Pentest-as-a-Service</a>
+    <a href="#" data-open-cat="ai">AI Penetration Testing</a>
+    <a href="#" data-open-cat="pentest">Penetration Testing</a>
+    <a href="#" data-open-cat="train">Security Training</a>
     <a href="#solutions">Solutions</a>
     <a href="#services">Offensive AI</a>
     <a href="#practice">Ethical Hacking</a>
@@ -1334,7 +1434,7 @@ setStage(0);
 <nav class="sidenav" id="sidenav" aria-label="Section navigation">
   <div class="sidenav-panel">
     <div class="sidenav-track" aria-hidden="true"><div class="sidenav-fill" id="sideFill"></div></div>
-    <a href="#platform" data-sec="platform"><span class="lbl">Platform</span><span class="dot" aria-hidden="true"></span></a>
+    <a href="#services" data-sec="services"><span class="lbl">Services</span><span class="dot" aria-hidden="true"></span></a>
     <a href="#solutions" data-sec="solutions"><span class="lbl">Solutions</span><span class="dot" aria-hidden="true"></span></a>
     <a href="#services" data-sec="services"><span class="lbl">Offensive AI</span><span class="dot" aria-hidden="true"></span></a>
     <a href="#practice" data-sec="practice"><span class="lbl">Ethical Hacking</span><span class="dot" aria-hidden="true"></span></a>
@@ -1470,6 +1570,151 @@ setStage(0);
   var ct=document.getElementById('coeTrack'); if(!ct) return;
   var cio=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){ ct.classList.add('in'); cio.disconnect(); } });},{threshold:.4});
   cio.observe(ct);
+})();
+</script>
+<div class="svc-detail" id="svcDetail" role="dialog" aria-modal="true" aria-labelledby="sdTitle" hidden>
+  <div class="sd-backdrop" data-close="1"></div>
+  <div class="sd-panel" role="document">
+    <button class="sd-close" type="button" data-close="1" aria-label="Close">&times;</button>
+    <div id="sdContent"></div>
+  </div>
+</div>
+<script>
+(function(){
+  var CATS={
+    app:{label:'Application Pentesting',icon:'<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/>',eyebrow:'Application pentesting',heading:'Secure your mission-critical applications',desc:'Hands-on testing of web, mobile, API and desktop applications, with source code review where you need it.',explore:'Explore application pen testing',subs:[
+      ['web','Web app pentesting','Authentication, access control, injection and business logic tested against real attacker techniques.'],
+      ['mobile','Mobile app pentesting','iOS and Android testing covering local storage, transport security, reverse engineering and backend abuse.'],
+      ['va','Vulnerability assessment','Systematic scanning and expert triage that ranks weaknesses by real risk.'],
+      ['api','API pentesting','REST and GraphQL testing for authorisation flaws, mass assignment, rate limits and data exposure.'],
+      ['src','Source code review','Manual and tool-assisted review of your code to find insecure patterns before they reach production.'],
+      ['desk','Desktop application pentesting','Testing of installed applications for local privilege escalation, unsafe updates and data handling.']]},
+    net:{label:'Network Pentesting',icon:'<circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5L5 16.5M12 11.5l7 5"/>',eyebrow:'Network pentesting',heading:'Assess and improve your network security',desc:'Find the paths an attacker would take through your infrastructure, from the internet edge to internal systems.',explore:'Explore network pen testing',subs:[
+      ['int','Internal pentesting','A breach scenario that tests segmentation, privilege and lateral movement inside your network.'],
+      ['ext','External pentesting','Testing of internet-facing hosts, services and exposed admin interfaces.'],
+      ['wifi','Wireless pentesting','Assessment of wireless networks for weak encryption, rogue access points and misconfiguration.'],
+      ['va','Vulnerability assessment','Scanning and expert validation of hosts and services across your estate.'],
+      ['se','Social engineering','Controlled phishing and pretexting exercises that test people and process, under written authorisation.']]},
+    cloud:{label:'Cloud Pentesting',icon:'<path d="M7 18a4 4 0 0 1 0-8 5 5 0 0 1 9.6-1A4 4 0 0 1 17 18Z"/>',eyebrow:'Cloud pentesting',heading:'Secure workloads on AWS, Azure, or GCP',desc:'Testing of identity, storage, compute and configuration, following the attack paths that cloud environments create.',explore:'Explore cloud pen testing',subs:[
+      ['aws','AWS pentesting','IAM misconfiguration, storage exposure and privilege escalation paths across AWS accounts.'],
+      ['gcp','GCP pentesting','Testing of service accounts, IAM bindings and storage access in Google Cloud projects.'],
+      ['azure','Azure pentesting','Identity, role assignment and resource exposure testing across Azure subscriptions.'],
+      ['m365','Microsoft 365 pentesting','Tenant configuration, mailbox access, conditional access and app consent testing.']]},
+    paas:{label:'Pentest-as-a-Service',icon:'<path d="M3 12h4l3-7 4 14 3-7h4"/>',eyebrow:'Pentest-as-a-Service',heading:'Gain real-time visibility through our platform',desc:'Continuous testing and monitoring, with findings delivered to a live portal so you see exposure as it appears.',explore:null,subs:[
+      ['cvm','Continuous vulnerability monitoring','Ongoing scanning and triage of your assets, with new exposures reported as they are found.'],
+      ['asm','Attack surface monitoring','Discovery of new internet-facing assets and exposures, tracked continuously.']]},
+    ai:{label:'AI Penetration Testing',icon:'<path d="M12 3l8 4v6c0 5-3.5 8-8 8s-8-3-8-8V7z"/><path d="M9 12l2 2 4-4"/>',eyebrow:'AI penetration testing',heading:'Pen testing, AI and LLM powered applications',desc:'Testing of models, prompts, retrieval, tools and agents for the risks that are specific to AI systems.',explore:'Explore AI penetration testing',subs:[
+      ['pi','Direct and indirect prompt injection','Attempts to override instructions, typed directly or hidden in documents and web content the model reads.'],
+      ['agent','Agent and toolchain abuse','Testing whether an agent can be steered into calling tools, APIs or data stores it should not use.'],
+      ['out','Output handling and downstream integration','Checking that model output cannot trigger injection, code execution or unsafe actions in connected systems.'],
+      ['rag','RAG and retrieval security','Testing retrieval pipelines for poisoned sources, cross-tenant leakage and unauthorised document access.'],
+      ['model','Model and data exposure','Probing for system prompt leakage, training data exposure and sensitive information disclosure.'],
+      ['auth','Authentication and identification for AI','Testing identity, delegation and token handling across AI features and the APIs they call.']]},
+    pentest:{label:'Penetration Testing',icon:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',eyebrow:'Penetration testing',heading:'Adversary simulation, validated by hand',desc:'Scoped, authorised penetration testing led by experienced testers, from first foothold to business impact.',explore:'Explore penetration testing',subs:[
+      ['web2','Web applications','Authentication, session, access control and client-side testing.'],
+      ['api2','APIs and microservices','Authorisation and data exposure across REST, GraphQL and internal service calls.'],
+      ['cloud2','Cloud environments','Identity, storage and configuration attack paths across major clouds.'],
+      ['net2','Internal and external networks','Exposed services, segmentation failures and lateral movement.'],
+      ['mob2','Mobile applications','Storage, transport, reverse engineering and backend abuse on iOS and Android.'],
+      ['ai2','AI systems','Prompt injection, RAG poisoning, tool abuse and agent privilege escalation.']]},
+    train:{label:'Security Training',icon:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/>',eyebrow:'Security training',heading:'Advance skills through practical training',desc:'Hands-on training for security teams, developers and students, built around real attack and defence scenarios.',explore:'Explore security training',subs:[
+      ['ctf','CTF events','Competitive capture-the-flag events that test offensive and defensive skills under time pressure.'],
+      ['cons','Security consulting','Advisory support for building and improving your security programme and team skills.'],
+      ['ws','Workshops','Focused sessions on one topic, such as web exploitation, cloud security or AI security testing.'],
+      ['aictf','Play our AI CTF','A capture-the-flag challenge built around attacking and defending AI systems.']]}
+  };
+  var ORDER=['app','net','cloud','paas','ai','pentest','train'];
+  var PROCESS={test:['Scope','Test','Validate','Retest'],train:['Plan','Deliver','Practise','Review'],mon:['Connect','Discover','Triage','Report']};
+  var OUT={test:['Findings with reproducible steps','Executive summary and business impact','Retest of every fixed item'],train:['Course or event materials','Scenario recap and scoring','Skills review for your team'],mon:['Live portal access','Alerts for new exposures','Monthly summary report']};
+  function procFor(cat){ return cat==='train'?'train':(cat==='paas'?'mon':'test'); }
+  function esc(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  var megaBtn=document.getElementById('megaBtn'), panel=document.getElementById('megaPanel');
+  var cats=document.getElementById('megaCats'), body=document.getElementById('megaBody');
+  var detail=document.getElementById('svcDetail'), sdc=document.getElementById('sdContent');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var closeT=null, current='app';
+
+  // build category tabs
+  ORDER.forEach(function(k){
+    var li=document.createElement('li');
+    li.innerHTML='<button role="tab" type="button" data-cat="'+k+'" aria-selected="false"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+CATS[k].icon+'</svg></span>'+esc(CATS[k].label)+'</button>';
+    cats.appendChild(li);
+  });
+
+  function renderCat(k){
+    current=k; var c=CATS[k];
+    cats.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-selected', String(b.dataset.cat===k)); });
+    var subs=c.subs.map(function(x){ return '<li><a href="#" data-sub="'+k+':'+x[0]+'">'+esc(x[1])+'</a></li>'; }).join('');
+    body.classList.remove('swap'); void body.offsetWidth; body.classList.add('swap');
+    body.innerHTML='<span class="mb-eye">'+esc(c.eyebrow)+'</span><h3 class="mb-h">'+esc(c.heading)+'</h3><p class="mb-desc">'+esc(c.desc)+'</p><ul class="mb-subs">'+subs+'</ul>'+(c.explore?'<a href="#" class="mb-explore" data-cat-open="'+k+'">'+esc(c.explore)+' <span aria-hidden="true">&rarr;</span></a>':'');
+  }
+  function openPanel(){ panel.classList.add('open'); panel.setAttribute('aria-hidden','false'); megaBtn.setAttribute('aria-expanded','true'); }
+  function closePanel(){ panel.classList.remove('open'); panel.setAttribute('aria-hidden','true'); megaBtn.setAttribute('aria-expanded','false'); }
+  function scheduleClose(){ clearTimeout(closeT); closeT=setTimeout(closePanel,220); }
+  function keepOpen(){ clearTimeout(closeT); }
+
+  renderCat('app');
+  megaBtn.addEventListener('mouseenter',function(){ keepOpen(); openPanel(); });
+  megaBtn.addEventListener('mouseleave',scheduleClose);
+  panel.addEventListener('mouseenter',keepOpen);
+  panel.addEventListener('mouseleave',scheduleClose);
+  megaBtn.addEventListener('click',function(e){ e.preventDefault(); panel.classList.contains('open')?closePanel():openPanel(); });
+  megaBtn.addEventListener('keydown',function(e){ if(e.key==='ArrowDown'){ e.preventDefault(); openPanel(); cats.querySelector('button').focus(); } });
+  cats.addEventListener('mouseover',function(e){ var b=e.target.closest('button[data-cat]'); if(b && b.dataset.cat!==current) renderCat(b.dataset.cat); });
+  cats.addEventListener('click',function(e){ var b=e.target.closest('button[data-cat]'); if(b) renderCat(b.dataset.cat); });
+  cats.addEventListener('keydown',function(e){ var b=e.target.closest('button[data-cat]'); if(!b) return; var i=ORDER.indexOf(b.dataset.cat); if(e.key==='ArrowDown'||e.key==='ArrowUp'){ e.preventDefault(); var n=ORDER[(i+(e.key==='ArrowDown'?1:ORDER.length-1))%ORDER.length]; renderCat(n); cats.querySelector('[data-cat="'+n+'"]').focus(); } if(e.key==='Escape'){ closePanel(); megaBtn.focus(); } });
+  body.addEventListener('click',function(e){
+    var sub=e.target.closest('[data-sub]'); var ex=e.target.closest('[data-cat-open]');
+    if(sub){ e.preventDefault(); var p=sub.dataset.sub.split(':'); openSub(p[0],p[1]); }
+    if(ex){ e.preventDefault(); openCat(ex.dataset.catOpen); }
+  });
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('[data-open-cat]');
+    if(a){ e.preventDefault(); document.getElementById('mobileMenu').classList.remove('open'); openCat(a.dataset.openCat); }
+  });
+
+  // detail overlay
+  function lockScroll(on){ document.documentElement.style.overflow=on?'hidden':''; }
+  function showDetail(html){
+    sdc.innerHTML=html; detail.hidden=false; lockScroll(true); closePanel();
+    setTimeout(function(){ var l=sdc.querySelector('.sd-steps'); if(l) l.classList.add('in'); },reduce?0:350);
+    var first=detail.querySelector('.sd-close'); if(first) first.focus();
+  }
+  function hideDetail(){ detail.hidden=true; lockScroll(false); }
+  function openCat(k){
+    var c=CATS[k], p=procFor(k), steps=PROCESS[p];
+    var subs=c.subs.map(function(x){ return '<button type="button" data-sub-open="'+k+':'+x[0]+'"><b>'+esc(x[1])+'</b><span>'+esc(x[2])+'</span></button>'; }).join('');
+    var stepsHtml=steps.map(function(s,i){ return '<div class="sd-step"><div class="nd">0'+(i+1)+'</div><h4>'+esc(s)+'</h4><p>'+(['Agree scope and rules of engagement','Run authorised, scoped testing','Confirm every finding by hand','Verify each fix on retest'][i]||'')+'</p></div>'; }).join('');
+    var outs=OUT[p].map(function(o){ return '<div class="sd-card"><b>'+esc(o)+'</b></div>'; }).join('');
+    showDetail('<span class="sd-eye">'+esc(c.eyebrow)+'</span><h2 class="sd-title" id="sdTitle">'+esc(c.heading)+'</h2><p class="sd-lead">'+esc(c.desc)+'</p>'+
+      '<div class="sd-steps"><div class="ln"></div>'+stepsHtml+'</div>'+
+      '<div class="sd-subs">'+subs+'</div>'+
+      '<div class="sd-cards">'+outs+'</div>'+
+      '<div class="sd-actions"><a class="btn btn-red" href="#demo" data-close-link="1">Scope this service</a>'+(c.explore?'':'')+'<button class="btn btn-ghost" type="button" data-close="1">Back to site</button></div>');
+  }
+  function openSub(k,sk){
+    var c=CATS[k]; var x=null; c.subs.forEach(function(s){ if(s[0]===sk) x=s; });
+    if(!x) return;
+    var p=procFor(k), steps=PROCESS[p];
+    var stepsHtml=steps.map(function(s,i){ return '<div class="sd-step"><div class="nd">0'+(i+1)+'</div><h4>'+esc(s)+'</h4><p>'+(['Agree scope and rules of engagement','Run authorised, scoped testing','Confirm every finding by hand','Verify each fix on retest'][i]||'')+'</p></div>'; }).join('');
+    var outs=OUT[p].map(function(o){ return '<div class="sd-card"><b>'+esc(o)+'</b></div>'; }).join('');
+    showDetail('<span class="sd-crumb" data-cat-open="'+k+'">&larr; '+esc(c.label)+'</span><span class="sd-eye">'+esc(c.eyebrow)+'</span><h2 class="sd-title" id="sdTitle">'+esc(x[1])+'</h2><p class="sd-lead">'+esc(x[2])+'</p>'+
+      '<div class="sd-steps"><div class="ln"></div>'+stepsHtml+'</div>'+
+      '<div class="sd-cards">'+outs+'</div>'+
+      '<div class="sd-actions"><a class="btn btn-red" href="#demo" data-close-link="1">Scope this service</a><button class="btn btn-ghost" type="button" data-cat-open="'+k+'">All '+esc(c.label)+'</button></div>');
+  }
+  detail.addEventListener('click',function(e){
+    var t=e.target;
+    var so=t.closest('[data-sub-open]'); if(so){ var p=so.dataset.subOpen.split(':'); openSub(p[0],p[1]); return; }
+    var co=t.closest('[data-cat-open]'); if(co){ openCat(co.dataset.catOpen); return; }
+    if(t.closest('[data-close-link]')){ hideDetail(); return; }
+    if(t.closest('[data-close]')){ hideDetail(); }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){ if(!detail.hidden) hideDetail(); else closePanel(); }
+  });
+  document.addEventListener('click',function(e){ if(!panel.contains(e.target) && e.target!==megaBtn && !megaBtn.contains(e.target)) closePanel(); });
 })();
 </script>
 </body>
