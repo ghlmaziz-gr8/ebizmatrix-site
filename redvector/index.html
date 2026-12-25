@@ -397,6 +397,24 @@ footer{border-top:1px solid var(--border);padding:72px 0 36px;background:#050507
 @media (max-width:1080px){.pt-phases{grid-template-columns:1fr 1fr}.pt-scope{grid-template-columns:1fr 1fr}.pt-split{grid-template-columns:1fr}.pt-hero-top{grid-template-columns:1fr}.pt-chips{justify-content:flex-start}}
 @media (max-width:640px){.pt-hero{padding:26px}.pt-phases,.pt-scope{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.pt-kill .flow,.pt-kill .pulse,.pt-term .cur{animation:none}.reveal-pt{opacity:1;transform:none}}
+/* ============ COE SECTION ============ */
+.coe-track{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:28px;position:relative}
+.coe-track::before{content:"";position:absolute;left:10%;right:10%;top:17px;height:2px;background:var(--border)}
+.coe-track .fillline{position:absolute;left:10%;top:17px;height:2px;width:0;background:linear-gradient(90deg,#9F1239,#FB7185);box-shadow:0 0 12px rgba(225,29,72,.6);transition:width 2s cubic-bezier(.2,.7,.2,1)}
+.coe-track.in .fillline{width:80%}
+.coe-lvl{position:relative;text-align:center;padding:0 10px}
+.coe-lvl .d{width:36px;height:36px;margin:0 auto;border-radius:50%;background:var(--bg);border:2px solid var(--border-2);display:grid;place-items:center;font-family:var(--mono);font-size:12px;color:var(--mute);transition:border-color .4s,color .4s,box-shadow .4s}
+.coe-track.in .coe-lvl.done .d{border-color:var(--red-hi);color:var(--white);box-shadow:0 0 18px -4px rgba(225,29,72,.7)}
+.coe-lvl h5{font-size:14px;color:var(--white);margin:14px 0 4px}
+.coe-lvl p{font-size:12px;color:var(--mute)}
+.coe-op{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;align-items:center;margin-top:28px;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:30px}
+.coe-op .box{background:var(--bg-2);border:1px solid var(--border-2);border-radius:14px;padding:20px;text-align:center}
+.coe-op .box b{display:block;color:var(--white);font-size:15px}
+.coe-op .box span{font-size:12px;color:var(--mute);font-family:var(--mono);letter-spacing:.06em}
+.coe-op .arrow{color:var(--red-hi);font-family:var(--mono);font-size:18px;text-align:center}
+.coe-op .arrow i{display:block;font-style:normal;font-size:10px;color:var(--mute);letter-spacing:.1em;margin-top:4px}
+.coe-op .box.hot{border-color:rgba(190,18,60,.6);box-shadow:0 0 30px -10px rgba(190,18,60,.5)}
+@media (max-width:1080px){.coe-track{grid-template-columns:1fr 1fr;row-gap:28px}.coe-track::before,.coe-track .fillline{display:none}.coe-op{grid-template-columns:1fr}.coe-op .arrow{transform:rotate(90deg)}}
 </style>
 </head>
 <body>
@@ -417,7 +435,8 @@ footer{border-top:1px solid var(--border);padding:72px 0 36px;background:#050507
         <li><a href="#platform">Platform</a></li>
         <li><a href="#solutions">Solutions</a></li>
         <li><a href="#services">Offensive AI</a></li>
-        <li><a href="#practice">COE Practice</a></li>
+        <li><a href="#practice">Ethical Hacking</a></li>
+        <li><a href="#coe">COE Practice</a></li>
         <li><a href="#pentest">Pen Testing</a></li>
         <li><a href="#architecture">Architecture</a></li>
         <li><a href="report-2026/">Threat Report<span class="new">NEW</span></a></li>
@@ -435,7 +454,8 @@ footer{border-top:1px solid var(--border);padding:72px 0 36px;background:#050507
     <a href="#platform">Platform</a>
     <a href="#solutions">Solutions</a>
     <a href="#services">Offensive AI</a>
-    <a href="#practice">COE Practice</a>
+    <a href="#practice">Ethical Hacking</a>
+    <a href="#coe">COE Practice</a>
     <a href="#pentest">Pen Testing</a>
     <a href="#architecture">Architecture</a>
     <a href="report-2026/">Threat Report</a>
@@ -799,6 +819,69 @@ footer{border-top:1px solid var(--border);padding:72px 0 36px;background:#050507
         <h4>Outcome</h4>
         <p>Testing your legal, risk and executive teams can approve and defend.</p>
       </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AI CENTER OF EXCELLENCE ============ -->
+<section class="section" id="coe">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">AI Center of Excellence</p>
+      <h2>One team that sets the standard for security testing of AI.</h2>
+      <p>The COE brings together researchers, engineers and risk leaders. It writes the playbooks, builds the tooling and trains your people, so AI security testing becomes a repeatable capability rather than a one-off project.</p>
+    </div>
+
+    <div class="svc-grid">
+      <article class="svc-card">
+        <span class="idx">01 · STANDARDS</span>
+        <h3>Testing playbooks for AI systems</h3>
+        <p>Written methods for LLM applications, RAG pipelines, agents and MCP integrations, mapped to OWASP, MITRE ATLAS and NIST AI RMF.</p>
+        <h4>Outcome</h4>
+        <p>One consistent standard across every AI project and team.</p>
+      </article>
+      <article class="svc-card">
+        <span class="idx">02 · TOOLING</span>
+        <h3>Shared tools and automation</h3>
+        <p>Reusable test harnesses, prompt and tool-abuse suites, and evidence capture that feeds straight into your reporting pipeline.</p>
+        <h4>Outcome</h4>
+        <p>Faster testing with evidence your auditors can follow.</p>
+      </article>
+      <article class="svc-card">
+        <span class="idx">03 · PEOPLE</span>
+        <h3>Training and capability building</h3>
+        <p>Hands-on workshops for developers, testers and security teams on how AI systems fail and how to test them safely.</p>
+        <h4>Outcome</h4>
+        <p>Internal teams that can test AI systems without relying on outside help.</p>
+      </article>
+      <article class="svc-card">
+        <span class="idx">04 · RESEARCH</span>
+        <h3>Threat research and intelligence</h3>
+        <p>Tracking new attack techniques against agents and models, then turning them into updated test cases and threat briefings.</p>
+        <h4>Outcome</h4>
+        <p>Your testing stays current as attack techniques change.</p>
+      </article>
+    </div>
+
+    <div class="reveal" style="margin-top:56px">
+      <p class="eyebrow">Maturity path</p>
+      <h3 style="font-size:28px;margin-top:12px;color:var(--white)">How your COE grows.</h3>
+      <div class="coe-track" id="coeTrack">
+        <div class="fillline"></div>
+        <div class="coe-lvl done"><div class="d">1</div><h5>Assess</h5><p>Map AI assets and current testing gaps.</p></div>
+        <div class="coe-lvl done"><div class="d">2</div><h5>Define</h5><p>Set playbooks, roles and rules of engagement.</p></div>
+        <div class="coe-lvl done"><div class="d">3</div><h5>Equip</h5><p>Deploy shared tooling and evidence pipelines.</p></div>
+        <div class="coe-lvl"><div class="d">4</div><h5>Scale</h5><p>Train teams and embed testing in delivery.</p></div>
+        <div class="coe-lvl"><div class="d">5</div><h5>Lead</h5><p>Continuous research feeding back into standards.</p></div>
+      </div>
+    </div>
+
+    <div class="coe-op reveal">
+      <div class="box"><b>Standards</b><span>PLAYBOOKS · POLICY</span></div>
+      <div class="arrow">→<i>DEFINES</i></div>
+      <div class="box hot"><b>AI CoE</b><span>TESTING · TOOLING · TRAINING</span></div>
+      <div class="arrow">→<i>DELIVERS</i></div>
+      <div class="box"><b>Your teams</b><span>PENTESTS · REVIEWS · RELEASE GATES</span></div>
     </div>
   </div>
 </section>
@@ -1202,7 +1285,8 @@ setStage(0);
     <a href="#platform" data-sec="platform"><span class="lbl">Platform</span><span class="dot" aria-hidden="true"></span></a>
     <a href="#solutions" data-sec="solutions"><span class="lbl">Solutions</span><span class="dot" aria-hidden="true"></span></a>
     <a href="#services" data-sec="services"><span class="lbl">Offensive AI</span><span class="dot" aria-hidden="true"></span></a>
-    <a href="#practice" data-sec="practice"><span class="lbl">COE Practice</span><span class="dot" aria-hidden="true"></span></a>
+    <a href="#practice" data-sec="practice"><span class="lbl">Ethical Hacking</span><span class="dot" aria-hidden="true"></span></a>
+    <a href="#coe" data-sec="coe"><span class="lbl">COE Practice</span><span class="dot" aria-hidden="true"></span></a>
     <a href="#architecture" data-sec="architecture"><span class="lbl">Architecture</span><span class="dot" aria-hidden="true"></span></a>
     <a href="#resources" data-sec="resources"><span class="lbl">Resources</span><span class="dot" aria-hidden="true"></span></a>
     <div class="sidenav-cta">
@@ -1326,6 +1410,13 @@ setStage(0);
     })();
   });},{threshold:.4});
   tio.observe(pre);
+})();
+</script>
+<script>
+(function(){
+  var ct=document.getElementById('coeTrack'); if(!ct) return;
+  var cio=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){ ct.classList.add('in'); cio.disconnect(); } });},{threshold:.4});
+  cio.observe(ct);
 })();
 </script>
 </body>
