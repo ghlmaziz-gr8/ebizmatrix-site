@@ -427,6 +427,28 @@ footer{border-top:1px solid var(--border);padding:72px 0 36px;background:#050507
 .nav-cta .btn-red{white-space:nowrap}
 @media (max-width:1360px){.nav-links .nav-opt{display:none}}
 @media (max-width:1180px){.nav-links{display:none}}
+/* ============ COLOUR RHYTHM (red / black / white / mixed bands) ============ */
+section[data-band]{position:relative}
+section[data-band="light"]{--bg:#F4F5F7;--surface:#FFFFFF;--surface-2:#F1F2F5;--border:#E4E6EB;--border-2:#D4D7DE;--white:#0B0B0E;--slate:#4B5563;--mute:#6B7280;background:#F4F5F7;color:#374151}
+section[data-band="light"] h1,section[data-band="light"] h2,section[data-band="light"] h3,section[data-band="light"] h4{color:#0B0B0E}
+section[data-band="light"] p{color:#4B5563}
+section[data-band="light"] .eyebrow{color:#BE123C}
+section[data-band="light"] .svc-card,section[data-band="light"] .pt-tile,section[data-band="light"] .card{box-shadow:0 10px 30px -18px rgba(15,23,42,.25)}
+section[data-band="red"]{--bg:#9B0F18;--surface:rgba(0,0,0,.28);--surface-2:rgba(0,0,0,.36);--border:rgba(255,255,255,.2);--border-2:rgba(255,255,255,.3);--white:#FFFFFF;--slate:rgba(255,255,255,.86);--mute:rgba(255,255,255,.72);background:radial-gradient(90% 120% at 100% 0%,#C4182A 0%,transparent 60%),linear-gradient(180deg,#A3131D 0%,#7E0D15 100%);color:#FFFFFF}
+section[data-band="red"] h1,section[data-band="red"] h2,section[data-band="red"] h3,section[data-band="red"] h4{color:#FFFFFF}
+section[data-band="red"] p{color:rgba(255,255,255,.88)}
+section[data-band="red"] .eyebrow{color:#FFD5DC}
+section[data-band="mix"]{--bg:#0B0B0E;--surface:rgba(0,0,0,.4);--surface-2:rgba(0,0,0,.5);--border:rgba(255,255,255,.18);--border-2:rgba(255,255,255,.28);--white:#FFFFFF;--slate:rgba(255,255,255,.86);--mute:rgba(255,255,255,.72);background:linear-gradient(90deg,#9B0F18 0%,#9B0F18 48%,#0B0B0E 52%,#0B0B0E 100%);color:#FFFFFF}
+section[data-band="mix"] h1,section[data-band="mix"] h2,section[data-band="mix"] h3,section[data-band="mix"] h4{color:#FFFFFF}
+section[data-band="mix"] p{color:rgba(255,255,255,.88)}
+section[data-band="mix"] .eyebrow{color:#FFD5DC}
+section[data-band="diagonal"]{--bg:#0B0B0E;--surface:rgba(0,0,0,.35);--surface-2:rgba(0,0,0,.45);--border:rgba(255,255,255,.16);--border-2:rgba(255,255,255,.26);--white:#FFFFFF;--slate:rgba(255,255,255,.86);--mute:rgba(255,255,255,.7);background:linear-gradient(115deg,#0B0B0E 0%,#0B0B0E 58%,#9B0F18 58.2%,#9B0F18 100%);color:#FFFFFF}
+section[data-band="diagonal"] h1,section[data-band="diagonal"] h2,section[data-band="diagonal"] h3,section[data-band="diagonal"] h4{color:#FFFFFF}
+section[data-band="diagonal"] p{color:rgba(255,255,255,.88)}
+section[data-band="diagonal"] .eyebrow{color:#FFD5DC}
+section[data-band="dark"]{background:#070709}
+section#demo[data-band="red"]{border-top:none}
+@media (max-width:1080px){section[data-band="mix"]{background:linear-gradient(180deg,#9B0F18 0%,#9B0F18 40%,#0B0B0E 40.2%,#0B0B0E 100%)}section[data-band="diagonal"]{background:linear-gradient(180deg,#0B0B0E 0%,#0B0B0E 60%,#9B0F18 60.2%,#9B0F18 100%)}}
 </style>
   <link rel="canonical" href="https://ebizmatrix.biz/redvector/">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -584,7 +606,7 @@ footer{border-top:1px solid var(--border);padding:72px 0 36px;background:#050507
 </section>
 
 <!-- ============ PIPELINE ============ -->
-<section class="section" id="platform">
+<section class="section" id="platform" data-band="dark">
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">The enforcement pipeline</p>
@@ -619,7 +641,7 @@ footer{border-top:1px solid var(--border);padding:72px 0 36px;background:#050507
 </section>
 
 <!-- ============ SOLUTIONS / PRODUCTS ============ -->
-<section class="section" id="solutions">
+<section class="section" id="solutions" data-band="light">
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">Runtime product suite</p>
@@ -700,7 +722,7 @@ footer{border-top:1px solid var(--border);padding:72px 0 36px;background:#050507
 </section>
 
 <!-- ============ OFFENSIVE AI SERVICES ============ -->
-<section class="section" id="services">
+<section class="section" id="services" data-band="red">
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">Offensive AI Services</p>
@@ -808,7 +830,7 @@ footer{border-top:1px solid var(--border);padding:72px 0 36px;background:#050507
 </section>
 
 <!-- ============ ETHICAL HACKING PRACTICE / AI CoE ============ -->
-<section class="section" id="practice">
+<section class="section" id="practice" data-band="mix">
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">Ethical Hacking &amp; Penetration Testing Practice</p>
@@ -850,7 +872,7 @@ footer{border-top:1px solid var(--border);padding:72px 0 36px;background:#050507
 </section>
 
 <!-- ============ AI CENTER OF EXCELLENCE ============ -->
-<section class="section" id="coe">
+<section class="section" id="coe" data-band="light">
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">AI Center of Excellence</p>
@@ -913,7 +935,7 @@ footer{border-top:1px solid var(--border);padding:72px 0 36px;background:#050507
 </section>
 
 <!-- ============ PENETRATION TESTING ============ -->
-<section class="section" id="pentest">
+<section class="section" id="pentest" data-band="dark">
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">Penetration Testing</p>
@@ -1041,7 +1063,7 @@ footer{border-top:1px solid var(--border);padding:72px 0 36px;background:#050507
 </section>
 
 <!-- ============ ARCHITECTURE / METRICS ============ -->
-<section class="section" id="architecture">
+<section class="section" id="architecture" data-band="diagonal">
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">Enterprise performance</p>
@@ -1074,7 +1096,7 @@ footer{border-top:1px solid var(--border);padding:72px 0 36px;background:#050507
 </section>
 
 <!-- ============ DEPLOYMENT ============ -->
-<section class="section" id="deployment">
+<section class="section" id="deployment" data-band="light">
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">Deployment matrix</p>
@@ -1120,7 +1142,7 @@ footer{border-top:1px solid var(--border);padding:72px 0 36px;background:#050507
 </section>
 
 <!-- ============ GOVERNANCE ============ -->
-<section class="section" id="resources">
+<section class="section" id="resources" data-band="dark">
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">Governance &amp; compliance alignment</p>
@@ -1138,7 +1160,7 @@ footer{border-top:1px solid var(--border);padding:72px 0 36px;background:#050507
 </section>
 
 <!-- ============ CISO CTA ============ -->
-<section class="cta" id="demo">
+<section class="cta" id="demo" data-band="red">
   <div class="wrap">
     <p class="eyebrow">For the CISO</p>
     <h2>Stop watching agent traffic. <span>Start enforcing on it.</span></h2>
