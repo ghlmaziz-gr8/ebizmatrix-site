@@ -311,6 +311,13 @@ footer{border-top:1px solid var(--border);padding:64px 0 34px;background:#050507
 .sidenav a.on{color:var(--white)}
 .sidenav a.on .dot{background:var(--red-hi);box-shadow:0 0 0 4px rgba(190,18,60,.18),0 0 16px rgba(225,29,72,.9);transform:scale(1.15)}
 .sidenav a.on .lbl{max-width:200px;opacity:1;margin-right:10px}
+/* ============ MOBILE FIT ============ */
+.panel,.chart-grid>*{min-width:0;max-width:100%}
+.heat-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px 6px}
+.heat-scroll .heat{min-width:480px}
+@media (max-width:560px){.heat-scroll .heat{min-width:440px}}
+.tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;border-radius:14px}
+.tbl-scroll .tbl{min-width:560px}
 </style>
   <link rel="canonical" href="https://ebizmatrix.biz/redvector/report-2026/">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -501,7 +508,7 @@ footer{border-top:1px solid var(--border);padding:64px 0 34px;background:#050507
         <span class="notice" style="font-size:10px">Illustrative</span>
         <h3 style="margin-top:18px">Vector by sector</h3>
         <p class="sub">Hover a cell for the share of each vector</p>
-        <div class="heat" id="heat" aria-label="Heatmap of vectors by sector"></div>
+        <div class="heat-scroll"><div class="heat" id="heat" aria-label="Heatmap of vectors by sector"></div></div>
       </div>
     </div>
   </div>
@@ -600,7 +607,7 @@ footer{border-top:1px solid var(--border);padding:64px 0 34px;background:#050507
     </div>
 
     <div style="margin-top:56px" class="reveal">
-      <table class="tbl" aria-label="Mapping of threats to frameworks">
+      <div class="tbl-scroll"><table class="tbl" aria-label="Mapping of threats to frameworks">
         <thead><tr><th>Threat</th><th>Severity</th><th>Framework reference</th><th>Primary control</th></tr></thead>
         <tbody>
           <tr><td>Indirect prompt injection</td><td><span class="pill hi">HIGH</span></td><td>OWASP LLM01</td><td>Guard</td></tr>
@@ -609,7 +616,7 @@ footer{border-top:1px solid var(--border);padding:64px 0 34px;background:#050507
           <tr><td>Slow multi-session probing</td><td><span class="pill md">MEDIUM</span></td><td>MITRE ATLAS</td><td>Trace + Strike</td></tr>
           <tr><td>Unlogged delegation</td><td><span class="pill lo">LOW</span></td><td>NIST AI RMF · MEASURE</td><td>Trace</td></tr>
         </tbody>
-      </table>
+      </table></div>
     </div>
   </div>
 </section>
