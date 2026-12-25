@@ -280,6 +280,37 @@ footer{border-top:1px solid var(--border);padding:64px 0 34px;background:#050507
   .heat .c{opacity:1;transform:none}
   .stat::before{transform:scaleX(1)}
 }
+/* ============ SIDE NAVIGATION ============ */
+.sidenav{position:fixed;right:22px;top:50%;transform:translate(20px,-50%);z-index:70;opacity:0;pointer-events:none;transition:opacity .5s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.sidenav.show{opacity:1;pointer-events:auto;transform:translate(0,-50%)}
+.sidenav-panel{position:relative;display:flex;flex-direction:column;gap:6px;padding:14px 10px 14px 12px;border-radius:18px;background:rgba(12,12,16,.72);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border:1px solid rgba(255,255,255,.07);box-shadow:0 20px 60px -20px rgba(0,0,0,.8),0 0 0 1px rgba(190,18,60,.08)}
+.sidenav-track{position:absolute;right:21px;top:22px;bottom:22px;width:2px;border-radius:2px;background:rgba(255,255,255,.07);overflow:hidden}
+.sidenav-fill{position:absolute;left:0;top:0;width:100%;height:0;background:linear-gradient(180deg,#FB7185,#BE123C);box-shadow:0 0 12px rgba(190,18,60,.6);transition:height .25s linear}
+.sidenav a{position:relative;z-index:1;display:flex;align-items:center;justify-content:flex-end;gap:0;height:30px;padding-right:10px;border-radius:999px;color:var(--mute);font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;transition:color .25s,background .25s,padding .35s cubic-bezier(.2,.8,.2,1)}
+.sidenav a .lbl{max-width:0;overflow:hidden;opacity:0;transition:max-width .45s cubic-bezier(.2,.8,.2,1),opacity .3s,margin .45s;margin-right:0}
+.sidenav a .dot{width:8px;height:8px;border-radius:50%;background:#3F3F46;flex:0 0 8px;transition:background .25s,box-shadow .25s,transform .3s}
+.sidenav a:hover{color:var(--white)}
+.sidenav a:hover .lbl,.sidenav a.on .lbl{max-width:200px;opacity:1;margin-right:10px}
+.sidenav a:hover .dot{background:#9CA3AF}
+.sidenav a.on{color:var(--white)}
+.sidenav a.on .dot{background:var(--red-hi);box-shadow:0 0 0 4px rgba(190,18,60,.18),0 0 16px rgba(225,29,72,.9);transform:scale(1.15)}
+.sidenav a.on .lbl{max-width:200px;opacity:1;margin-right:10px}
+.sidenav-cta{margin-top:6px;padding-top:10px;border-top:1px solid rgba(255,255,255,.07)}
+.sidenav-cta a{height:auto;padding:8px 12px 8px 10px;background:rgba(190,18,60,.12);border:1px solid rgba(190,18,60,.35);color:var(--white)}
+.sidenav-cta a .dot{background:var(--red-hi);box-shadow:0 0 12px rgba(225,29,72,.8);animation:sidePulse 2s infinite}
+.sidenav-cta a .lbl{max-width:200px;opacity:1;margin-right:8px}
+.sidenav-cta a:hover{background:rgba(190,18,60,.25)}
+.sidenav-cta svg{width:12px;height:12px;flex:0 0 12px;transition:transform .3s}
+.sidenav-cta a:hover svg{transform:translate(2px,-2px)}
+@keyframes sidePulse{0%,100%{box-shadow:0 0 0 0 rgba(225,29,72,.6)}70%{box-shadow:0 0 0 8px rgba(225,29,72,0)}}
+.sidenav-tip{position:absolute;right:calc(100% + 12px);top:50%;transform:translateY(-50%);pointer-events:none;font-family:var(--mono);font-size:10px;color:var(--mute);letter-spacing:.12em;text-transform:uppercase;opacity:0;white-space:nowrap}
+.sidenav-top{display:block;margin:0 auto;width:30px;height:30px;border-radius:50%;background:transparent;border:1px solid rgba(255,255,255,.1);color:var(--mute);cursor:pointer;display:grid;place-items:center;margin-top:4px;transition:border-color .2s,color .2s}
+.sidenav-top:hover{border-color:var(--red-hi);color:var(--white)}
+@media (max-width:1180px){.sidenav{display:none}}
+@media (prefers-reduced-motion:reduce){.sidenav,.sidenav a,.sidenav-fill{transition:none}.sidenav-cta a .dot{animation:none}}
+.sidenav a.on{color:var(--white)}
+.sidenav a.on .dot{background:var(--red-hi);box-shadow:0 0 0 4px rgba(190,18,60,.18),0 0 16px rgba(225,29,72,.9);transform:scale(1.15)}
+.sidenav a.on .lbl{max-width:200px;opacity:1;margin-right:10px}
 </style>
 </head>
 <body>
@@ -896,6 +927,31 @@ footer{border-top:1px solid var(--border);padding:64px 0 34px;background:#050507
     const body = `Name: ${f.fn.value}\nEmail: ${f.em.value}\nCompany: ${f.co.value}\nRole: ${f.rl.value}\n\nPlease send me the AI Agent Threat Report 2026.`;
     location.href = `mailto:sales@redvector.example?subject=${encodeURIComponent('Request: AI Agent Threat Report 2026')}&body=${encodeURIComponent(body)}`;
   });
+})();
+</script>
+<!-- ============ SIDE NAVIGATION ============ -->
+<nav class="sidenav show" id="sidenav" aria-label="Site navigation">
+  <div class="sidenav-panel">
+    <div class="sidenav-track" aria-hidden="true"><div class="sidenav-fill" id="sideFill"></div></div>
+    <a href="../#platform"><span class="lbl">Platform</span><span class="dot" aria-hidden="true"></span></a>
+    <a href="../#solutions"><span class="lbl">Solutions</span><span class="dot" aria-hidden="true"></span></a>
+    <a href="../#services"><span class="lbl">Offensive AI</span><span class="dot" aria-hidden="true"></span></a>
+    <a href="../#practice"><span class="lbl">Ethical Hacking</span><span class="dot" aria-hidden="true"></span></a>
+    <a href="../#coe"><span class="lbl">COE Practice</span><span class="dot" aria-hidden="true"></span></a>
+    <a href="../#pentest"><span class="lbl">Pen Testing</span><span class="dot" aria-hidden="true"></span></a>
+    <a href="../#architecture"><span class="lbl">Architecture</span><span class="dot" aria-hidden="true"></span></a>
+    <a href="../#resources"><span class="lbl">Resources</span><span class="dot" aria-hidden="true"></span></a>
+    <div class="sidenav-cta">
+      <a href="./" class="on" aria-current="page"><span class="dot" aria-hidden="true"></span><span class="lbl">Threat Report</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+    </div>
+    <button class="sidenav-top" id="sideTop" type="button" aria-label="Back to top"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+  </div>
+</nav>
+<script>
+(function(){
+  var nav=document.getElementById('sidenav'); if(!nav) return;
+  var btn=document.getElementById('sideTop');
+  if(btn) btn.addEventListener('click',function(){ window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); });
 })();
 </script>
 </body>
