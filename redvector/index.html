@@ -532,6 +532,28 @@ section#demo[data-band="red"]{border-top:none}
 @media (prefers-reduced-motion:reduce){.sd-backdrop,.sd-panel,.mega-body.swap{animation:none}.sd-steps .ln{transition:none;width:76%}}
 /* CTA sub-line: dark for legibility on the red band */
 .cta-sub{color:#0B0B0E !important;-webkit-text-fill-color:#0B0B0E}
+/* ============ MOBILE FIT ============ */
+@media (max-width:560px){
+  .nav-cta{gap:8px}
+  .nav-cta .btn-red{height:36px;padding:0 12px;font-size:12.5px;white-space:nowrap}
+  .logo span small{display:none}
+  .logo{gap:8px}
+}
+@media (max-width:400px){
+  .nav-cta .btn-red{display:none}
+  .wrap{padding:0 16px}
+}
+.tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;border-radius:14px}
+.tbl-scroll table{min-width:620px}
+/* ============ MOBILE FIT: grids and cards ============ */
+@media (max-width:640px){
+  .svc-grid,.pt-scope,.pt-phases,.pt-split,.coe-op,.controls,.method,.findings,.sd-cards,.sd-subs,.chain,.stats,.grid,.grid-3,.grid-4,.arch-grid,.metrics{grid-template-columns:minmax(0,1fr) !important}
+  .coe-track{grid-template-columns:minmax(0,1fr) !important}
+  section .wrap > *,section .wrap > div > *{max-width:100%;min-width:0}
+  .svc-card,.pt-tile,.pt-phase,.control,.finding,.panel{min-width:0;max-width:100%}
+  .svc-card h3,.pt-tile h4,.pt-phase h4{overflow-wrap:anywhere}
+  .section-head h2{font-size:clamp(26px,8vw,36px)}
+}
 </style>
   <link rel="canonical" href="https://ebizmatrix.biz/redvector/">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -785,7 +807,7 @@ section#demo[data-band="red"]{border-top:none}
     </div>
 
     <div class="compare" role="region" aria-label="Module comparison" tabindex="0">
-      <table>
+      <div class="tbl-scroll"><table>
         <thead>
           <tr><th>Capability</th><th>Guard</th><th>Gate</th><th>Trace</th><th>Strike</th><th>Vault</th></tr>
         </thead>
@@ -797,7 +819,7 @@ section#demo[data-band="red"]{border-top:none}
           <tr><td>Delegation trail and SIEM export</td><td class="no">&mdash;</td><td class="yes">&#9679;</td><td class="yes">&#9679;</td><td class="no">&mdash;</td><td class="yes">&#9679;</td></tr>
           <tr><td>Air-gapped deployment</td><td class="yes">&#9679;</td><td class="yes">&#9679;</td><td class="yes">&#9679;</td><td class="yes">&#9679;</td><td class="yes">&#9679;</td></tr>
         </tbody>
-      </table>
+      </table></div>
     </div>
 
     <div class="caps" style="margin-top:72px">
