@@ -554,6 +554,25 @@ section#demo[data-band="red"]{border-top:none}
   .svc-card h3,.pt-tile h4,.pt-phase h4{overflow-wrap:anywhere}
   .section-head h2{font-size:clamp(26px,8vw,36px)}
 }
+/* ============ FAQ ============ */
+.faq-list{max-width:880px;display:grid;gap:14px}
+.faq-item{background:#FFFFFF;border:1px solid #E4E6EB;border-radius:16px;box-shadow:0 10px 30px -22px rgba(15,23,42,.35);transition:border-color .3s,box-shadow .3s}
+.faq-item[open]{border-color:rgba(190,18,60,.45);box-shadow:0 18px 40px -24px rgba(190,18,60,.35)}
+.faq-item summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 24px;font-size:16px;font-weight:600;color:#0B0B0E;outline-offset:3px}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary span{flex:1}
+.faq-item summary i{position:relative;width:34px;height:34px;flex:0 0 34px;border-radius:10px;background:#F4F5F7;border:1px solid #E4E6EB;transition:background .3s,border-color .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.faq-item summary i::before,.faq-item summary i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;margin:-1px 0 0 -6px;background:#BE123C;border-radius:2px;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.faq-item summary i::after{transform:rotate(90deg)}
+.faq-item[open] summary i{background:#BE123C;border-color:#BE123C}
+.faq-item[open] summary i::before,.faq-item[open] summary i::after{background:#FFFFFF}
+.faq-item[open] summary i::after{transform:rotate(0deg)}
+.faq-item summary:hover i{border-color:#BE123C}
+.faq-item summary:focus-visible{outline:2px solid #BE123C}
+.faq-a{padding:0 24px 24px;animation:faqIn .45s cubic-bezier(.2,.8,.2,1) both}
+.faq-a p{font-size:15px;line-height:1.7;color:#4B5563;max-width:720px}
+@keyframes faqIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.faq-a{animation:none}}
 </style>
   <link rel="canonical" href="https://ebizmatrix.biz/redvector/">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -1284,6 +1303,51 @@ section#demo[data-band="red"]{border-top:none}
 </section>
 
 <!-- ============ CISO CTA ============ -->
+<!-- ============ FAQ ============ -->
+<section class="section" id="faq" data-band="light">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Frequently asked questions</p>
+      <h2>Answers before your first call.</h2>
+      <p>The questions we hear most from security leaders and engineering teams.</p>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary><span>What is RedVector Security?</span><i aria-hidden="true"></i></summary>
+        <div class="faq-a"><p>RedVector Security, part of EBIZMATRIX, protects AI agents at runtime with guardrails that inspect inputs, tool calls and outputs. We also run human-led offensive testing of AI systems and the applications around them.</p></div>
+      </details>
+      <details class="faq-item" >
+        <summary><span>How is penetration testing different from a vulnerability scan?</span><i aria-hidden="true"></i></summary>
+        <div class="faq-a"><p>Scanners find known patterns. Our testers log in as different users, compare what each can see, chain lower-severity issues together, and confirm every finding with a working proof of concept. You get evidence and business impact, not only a list of possible problems.</p></div>
+      </details>
+      <details class="faq-item" >
+        <summary><span>Do you test AI agents and LLM applications as well as traditional software?</span><i aria-hidden="true"></i></summary>
+        <div class="faq-a"><p>Yes. We test prompt injection, agent and tool abuse, retrieval pipelines, output handling and authentication around AI features, alongside the web, API, cloud and network layers they depend on.</p></div>
+      </details>
+      <details class="faq-item" >
+        <summary><span>Will testing affect our production systems?</span><i aria-hidden="true"></i></summary>
+        <div class="faq-a"><p>We agree rules of engagement before any test starts, including testing windows, excluded functionality and how destructive actions are handled. Where possible we test in a production-like environment, especially for anything involving payments or data changes.</p></div>
+      </details>
+      <details class="faq-item" >
+        <summary><span>What access do you need to start?</span><i aria-hidden="true"></i></summary>
+        <div class="faq-a"><p>For a grey-box test we ask for at least one account per role, ideally two, so we can check access between users. Architecture documentation and API specifications shorten the mapping phase and let us spend more time on depth.</p></div>
+      </details>
+      <details class="faq-item" >
+        <summary><span>How long does an engagement take?</span><i aria-hidden="true"></i></summary>
+        <div class="faq-a"><p>It depends on scope, the number of roles and the size of the application or environment. We confirm timing on a short scoping call and give you a written plan before work begins.</p></div>
+      </details>
+      <details class="faq-item" >
+        <summary><span>Is retesting included?</span><i aria-hidden="true"></i></summary>
+        <div class="faq-a"><p>Yes. Retesting of fixed findings is part of the engagement, so closure is confirmed with evidence rather than a status change.</p></div>
+      </details>
+      <details class="faq-item" >
+        <summary><span>Can the results support compliance work?</span><i aria-hidden="true"></i></summary>
+        <div class="faq-a"><p>Findings are mapped to frameworks such as the OWASP Top 10 for LLM and Agentic Applications, MITRE ATLAS and NIST AI RMF, and can serve as evidence for audits such as SOC 2 or ISO 42001 where your auditor accepts it.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
 <section class="cta" id="demo" data-band="red">
   <div class="wrap">
     <p class="eyebrow">For the CISO</p>
