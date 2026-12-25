@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=3">
 </head>
 <body>
 
@@ -37,76 +37,127 @@
 </section>
 
 <section>
-  <div class="wrap">
+  <div class="wrap enquiry">
+    <aside class="enquiry-side reveal">
+      <p class="eyebrow">What happens next</p>
+      <h3>From enquiry to a clear plan</h3>
+      <ol class="next-list">
+        <li><span class="n">1</span><div><strong>We read your note</strong>Every enquiry is reviewed by a person, not a bot.</div></li>
+        <li><span class="n">2</span><div><strong>A consultant reaches out</strong>We ask a few focused questions and offer a time that suits you.</div></li>
+        <li><span class="n">3</span><div><strong>You get a clear next step</strong>A short summary of options and recommended actions. No obligation.</div></li>
+      </ol>
+      <div class="side-direct">
+        <p>Prefer to talk now?</p>
+        <p><a href="tel:+17324700033">(732) 47 000 33</a><br><a href="mailto:ebizmatrix@gmail.com">ebizmatrix@gmail.com</a></p>
+      </div>
+    </aside>
+
     <div class="form-card reveal">
-      <div class="progress">
-        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
-        <ol class="progress-steps">
+      <div class="progress" id="progress">
+        <ol class="steps" aria-label="Enquiry progress">
           <li class="current"><span class="dot">1</span><span class="txt">About you</span></li>
           <li><span class="dot">2</span><span class="txt">Your project</span></li>
+          <li><span class="dot">3</span><span class="txt">Review</span></li>
         </ol>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
       </div>
 
       <form id="contact-form" novalidate>
+        <!-- Step 1: who you are -->
         <fieldset class="fieldset" data-step>
-          <h3>Tell us about you</h3>
+          <h3 tabindex="-1">Tell us about you</h3>
+          <p class="lede">Takes about a minute. Fields marked <span class="req">*</span> are required.</p>
           <div class="field">
             <label for="name">Full name <span class="req">*</span></label>
-            <input id="name" name="name" type="text" autocomplete="name" required maxlength="100">
+            <input id="name" name="name" type="text" autocomplete="name" placeholder="Jane Smith" required maxlength="100">
             <p class="err-msg" aria-live="polite"></p>
           </div>
           <div class="field">
             <label for="email">Work email <span class="req">*</span></label>
-            <input id="email" name="email" type="email" autocomplete="email" required maxlength="200">
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="jane@company.com" required maxlength="200">
             <p class="err-msg" aria-live="polite"></p>
           </div>
           <div class="field-row">
             <div class="field">
-              <label for="company">Company</label>
-              <input id="company" name="company" type="text" autocomplete="organization" maxlength="150">
+              <label for="company">Company <span class="opt">(optional)</span></label>
+              <input id="company" name="company" type="text" autocomplete="organization" placeholder="Company name" maxlength="150">
               <p class="err-msg" aria-live="polite"></p>
             </div>
             <div class="field">
-              <label for="phone">Phone</label>
-              <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40">
+              <label for="phone">Phone <span class="opt">(optional)</span></label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="(732) 555-0100" maxlength="40">
               <p class="err-msg" aria-live="polite"></p>
             </div>
           </div>
         </fieldset>
 
+        <!-- Step 2: the project -->
         <fieldset class="fieldset" data-step hidden>
-          <h3>What do you need?</h3>
-          <div class="field-row">
-            <div class="field">
-              <label for="service">Service <span class="req">*</span></label>
-              <select id="service" name="service" required>
-                <option value="">Choose a service</option>
-                <option>IT strategy</option>
-                <option>AI advisory</option>
-                <option>IT cost reduction</option>
-                <option>Web design and SEO</option>
-                <option>Digital media and video</option>
-                <option>Other</option>
-              </select>
-              <p class="err-msg" aria-live="polite"></p>
-            </div>
-            <div class="field">
-              <label for="size">Organisation size</label>
-              <select id="size" name="size">
-                <option value="">Choose a size</option>
-                <option>Small business (1 to 50 employees)</option>
-                <option>Mid-sized company</option>
-                <option>Enterprise</option>
-                <option>Not sure yet</option>
-              </select>
-              <p class="err-msg" aria-live="polite"></p>
-            </div>
-          </div>
+          <h3 tabindex="-1">What do you need?</h3>
+          <p class="lede">Pick the closest match. You can add detail in the message.</p>
+
+          <fieldset class="choice-grid" aria-describedby="service-err">
+            <legend>Service <span class="req">*</span></legend>
+            <label class="choice">
+              <input type="radio" name="service" value="IT strategy">
+              <span><strong>IT strategy</strong><small>Roadmaps, architecture and technology planning</small></span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="service" value="AI advisory">
+              <span><strong>AI advisory</strong><small>Practical AI adoption, use cases and governance</small></span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="service" value="IT cost reduction">
+              <span><strong>IT cost reduction</strong><small>Spend reviews, licence and vendor optimisation</small></span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="service" value="Web design and SEO">
+              <span><strong>Web design and SEO</strong><small>Sites that look sharp and get found</small></span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="service" value="Digital media and video">
+              <span><strong>Digital media and video</strong><small>Photo, video and brand content</small></span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="service" value="Other">
+              <span><strong>Something else</strong><small>Tell us about it in the message</small></span>
+            </label>
+            <p class="err-msg group-err" id="service-err" aria-live="polite"></p>
+          </fieldset>
+
+          <fieldset class="choice-grid choice-compact">
+            <legend>Organisation size <span class="opt">(optional)</span></legend>
+            <label class="choice">
+              <input type="radio" name="size" value="Small business (1 to 50 employees)">
+              <span><strong>Small business</strong><small>1 to 50 staff</small></span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="size" value="Mid-sized company">
+              <span><strong>Mid-sized</strong><small>Growing teams</small></span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="size" value="Enterprise">
+              <span><strong>Enterprise</strong><small>Large organisations</small></span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="size" value="Not sure yet">
+              <span><strong>Not sure</strong><small>We can help you decide</small></span>
+            </label>
+          </fieldset>
+
           <div class="field">
-            <label for="message">Message</label>
+            <label for="message">Message <span class="opt">(optional)</span></label>
             <textarea id="message" name="message" rows="5" maxlength="1200" placeholder="A few lines about your goals, timing, or current systems."></textarea>
             <div class="field-foot"><p class="err-msg" aria-live="polite"></p><span class="count" id="msg-count">0 / 1200</span></div>
           </div>
+        </fieldset>
+
+        <!-- Step 3: review -->
+        <fieldset class="fieldset" data-step hidden>
+          <h3 tabindex="-1">Review and send</h3>
+          <p class="lede">Check your details. Use Edit to change any section.</p>
+          <dl class="review" id="review"></dl>
+          <p class="consent">We use your details only to respond to your enquiry.</p>
         </fieldset>
 
         <div id="form-alert" class="alert" role="alert"></div>
@@ -117,12 +168,19 @@
           <button type="submit" class="btn btn-primary btn-send" hidden>Send request</button>
         </div>
 
-        <label class="botcheck" aria-hidden="true">Leave this box empty<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label>
+        <!-- Spam trap: hidden from people and ignored by real visitors -->
+        <div hidden>
+          <label>Leave this box empty <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label>
+        </div>
       </form>
 
       <div id="form-status" class="success" hidden tabindex="-1">
+        <div class="check-badge" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><path d="M12 25 L21 33 L37 15"/></svg>
+        </div>
         <h2>Thank you<span id="success-name"></span>.</h2>
         <p>We have received your enquiry. A confirmation is on its way to <strong id="success-email"></strong>.</p>
+        <a href="index.html" class="btn btn-ghost">Back to home</a>
         <button type="button" class="btn btn-ghost" data-again>Send another enquiry</button>
       </div>
     </div>
@@ -188,6 +246,6 @@
 <!-- Set this to the contact Worker's URL once it is deployed, for example: 'https://ebizmatrix-contact.<account>.workers.dev/' -->
 <script>window.CONTACT_ENDPOINT = '';</script>
 <script src="assets/js/main.js"></script>
-<script src="assets/js/contact.js"></script>
+<script src="assets/js/contact.js?v=3"></script>
 </body>
 </html>
