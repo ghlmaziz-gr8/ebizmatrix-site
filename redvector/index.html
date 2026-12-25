@@ -530,6 +530,8 @@ section#demo[data-band="red"]{border-top:none}
 .sd-crumb:hover{color:var(--white)}
 @media (max-width:900px){.mega-inner{grid-template-columns:1fr}.mega-card{display:none}.sd-steps{grid-template-columns:1fr 1fr;row-gap:26px}.sd-steps::before,.sd-steps .ln{display:none}.sd-cards,.sd-subs{grid-template-columns:1fr}.sd-panel{padding:28px}}
 @media (prefers-reduced-motion:reduce){.sd-backdrop,.sd-panel,.mega-body.swap{animation:none}.sd-steps .ln{transition:none;width:76%}}
+/* CTA sub-line: dark for legibility on the red band */
+.cta-sub{color:#0B0B0E !important;-webkit-text-fill-color:#0B0B0E}
 </style>
   <link rel="canonical" href="https://ebizmatrix.biz/redvector/">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -1263,7 +1265,7 @@ section#demo[data-band="red"]{border-top:none}
 <section class="cta" id="demo" data-band="red">
   <div class="wrap">
     <p class="eyebrow">For the CISO</p>
-    <h2>Stop watching agent traffic. <span>Start enforcing on it.</span></h2>
+    <h2>Stop watching agent traffic. <span class="cta-sub">Start enforcing on it.</span></h2>
     <p>See RedVector enforce policy on your own agent workloads in a 30-minute technical session with our security architects. Bring your tool inventory and your MCP servers.</p>
     <div class="hero-actions">
       <a class="btn btn-red" href="mailto:sales@redvector.example?subject=RedVector%20Session%20Request">Book a Session</a>
